@@ -10,7 +10,7 @@
   const PHONE = '(max-width: 600px)';
   function fit() {
     const phone = matchMedia(PHONE).matches;
-    const src = 'app-demo/index.html?v=hero14' + (phone ? '&phone' : '');
+    const src = 'app-demo/index.html?v=hero15' + (phone ? '&phone' : '');
     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
     const narrow = innerWidth <= 760;
     const w = phone ? 390 : narrow ? 1100 : 1440;
@@ -22,9 +22,9 @@
     scaler.style.height = h * scale + 'px';
   }
   function tell() {
-    // The owner (2026-11-14): no animation. The demo stays on its first frame; it is only ever told to pause.
+    // The owner (2026-12-07): the top dashboard is animated again. It plays while it is on screen and pauses otherwise.
     // Only our own page may receive this (a file:// preview has the origin 'null', which cannot be a target)
-    if (frame.contentWindow) frame.contentWindow.postMessage('demo-pause', location.origin === 'null' ? '*' : location.origin);
+    if (frame.contentWindow) frame.contentWindow.postMessage(onScreen ? 'demo-play' : 'demo-pause', location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin);
   }
 
   document.getElementById('veOpen').addEventListener('click', (e) => { if (window.openAuth) window.openAuth(e.currentTarget); });
@@ -32,7 +32,7 @@
   addEventListener('resize', fit);
   fit();
   // Only the demo frame (same origin) may say it is ready
-  addEventListener('message', (e) => { if (e.source === frame.contentWindow && (location.origin === 'null' || e.origin === location.origin) && e.data === 'demo-ready') tell(); });
+  addEventListener('message', (e) => { if (e.source === frame.contentWindow && (location.protocol === 'file:' || location.origin === 'null' || e.origin === location.origin) && e.data === 'demo-ready') tell(); });
   new IntersectionObserver((entries) => {
     onScreen = entries[0].isIntersecting;
     tell();

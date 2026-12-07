@@ -71,21 +71,21 @@ window.SITE = {
   // The monthly price is aboutVideos x perVideo. Every card lists ALL of planFeatures (the owner: show what you do and do not get);
   // level: how many of them the plan includes, counted from the top (the rest show greyed with a dash).
   plans: [
-    { name: 'Start', credits: 200, aboutVideos: 100, perVideo: 0.25, level: 10 },
+    { name: 'Start', credits: 200, aboutVideos: 100, perVideo: 0.25, level: 5 },
     { name: 'Pro', credits: 400, aboutVideos: 200, perVideo: 0.35, level: 10, popular: true },
-    { name: 'Ultra', credits: 600, aboutVideos: 300, perVideo: 0.45, level: 10 }
+    { name: 'Ultra', credits: 600, aboutVideos: 300, perVideo: 0.35, level: 10 }
   ],
   planFeatures: ['Cut mistakes automatically', 'Remove retakes and silences','Auto captions', 'Zooms and sound effects', 'Edit by text, comments or timeline',
-    'Overlays and B-roll', 'Queue up to 50 videos at once', 'Presets for your style', 'Caption presets', 'Color grading'],
+    'Unlimited queue', 'Presets for your style', 'Caption presets', 'Basic sound improvement', 'Basic color grading'],
 
   faq: [
-    ['Can Cutly automatically remove duplicate takes?', 'Yes. Cutly finds and removes duplicate takes automatically. It can miss one, so check the edit. You can remove anything else with a comment, the transcript or the timeline.'],
-    ['How many credits does a video use?', 'Credits are used when Cutly’s AI works on your video. A first edit uses 2 credits. Running the AI on your comments uses 1 credit for all of them together, and some simple changes are free.'],
-    ['How many videos can I upload?', 'You can add up to 50 videos at a time, each up to 5 minutes long and 1 GB. Cutly edits them a few at a time, as long as you have credits and keep the tab open.'],
+    ['Can Cutly automatically remove duplicate takes?', 'Yes. Cutly finds and removes duplicate takes automatically. You can remove anything else with a comment, the transcript or the timeline.'],
+    ['How many credits does a video use?', 'Credits are used whenever you ask Cutly’s AI to perform a task. A first edit usually costs 2 credits, while comments can cost anywhere from 0 to 1 credit.'],
+    ['How many videos can I upload?', 'You can add unlimited videos to the queue. Cutly will process them in batches until they’re all finished.'],
     ['Can I customize my videos?', 'Yes! You can create your own caption styles, save custom cut presets, and much more.'],
     ['Do I need video editing experience to use Cutly?', 'Not at all! Cutly does the hard work for you. Just tell it what you want, and let AI handle the rest.'],
     ['Can I make manual edits to my videos?', 'Yes! You can use comments or the timeline, depending on how much control you want.'],
-    ['Can Cutly make mistakes?', 'Yes. Cutly can make mistakes, so a person should review the final edit. A guide on getting better results is <a href="blog/how-to-get-better-results-with-cutly.html" style="text-decoration:underline">coming soon</a>.']
+    ['Can Cutly make mistakes?', 'Cutly helps you or your editor work 6x faster, but it can still make mistakes, so a person should review the final edit. You can reduce the number of mistakes by reading <a href="blog/how-to-get-better-results-with-cutly.html" style="text-decoration:underline">How to get better results with Cutly</a>.']
   ],
 
   // Real reviews, given by the owner (2026-11-14), shown as written. text: the review, mark: the words highlighted,
