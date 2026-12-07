@@ -47,9 +47,9 @@
   const NEW_ZOOM = { start: 12.6, end: 14.2, type: 'push', scale: 118 };   // the one asked for in the chat ("chopping up clips")
   const SOUNDS = [3.4, 6.2, 8.1, 11.4, 13.1, 15.6, 22.4, 25.2, 29, 31.2, 33, 36.4, 39, 41.8, 46.4, 48.8, 51.6, 56.6, 58.2];
   const NEW_SOUND = 6.2;    // the whoosh asked for in the second comment (edited 0:03.2); it replaces the pop that was there
-  const SOUND_NAMES = ['Wow', 'Cute pop', 'Ding', 'Huh', 'Glitter', 'Cash', 'Swoosh', 'Click', 'Bling'];
+  const SOUND_NAMES = ['Bell notification', 'Coin drop', 'Correct answer', 'Camera shutter 1', 'Shining sound 1', 'Cash register 1', 'Sword slice 2', 'Mouse click 1', 'Dramatic boom'];
   const ZOOM_ASKED = 0;     // the first zoom is the one the first comment asks for: it only appears after the AI ran
-  const soundName = (sec, i) => (S.whoosh && sec === S.whoosh ? 'Whoosh' : SOUND_NAMES[i % SOUND_NAMES.length]);
+  const soundName = (sec, i) => (S.whoosh && sec === S.whoosh ? 'Sword slice 1' : SOUND_NAMES[i % SOUND_NAMES.length]);
   // Pictures over the video (Track 1): [source start, end, name]
   const OVERLAYS = [[3.2, 5.6, 'Hook text'], [14.6, 16.9, 'Product shot'], [24, 26.2, 'Screenshot'], [29.2, 32.4, 'Logo'], [39.6, 42.8, 'B-roll'], [47, 50.2, 'Price tag'], [56.4, 58.9, 'Follow me']];
   // What the AI suggests adding next (Ask AI chat): [kind's text, edited seconds]
@@ -748,7 +748,7 @@
     run.disabled = state !== 'ready' && state !== 'edit';
     if (state === 'running') run.innerHTML = '<span class="ai-spin"></span><span>AI is editing</span>';
     else if (state === 'edit') run.textContent = `Edit with AI · ${credits(PRICES.edit)}`;
-    else run.textContent = state === 'ready' ? `Run AI on ${n} comment${n > 1 ? 's' : ''} · ${credits(PRICES.ask * n)}` : 'Add a comment to run the AI';
+    else run.textContent = state === 'ready' ? `Run AI on ${n} comment${n > 1 ? 's' : ''} · ${credits(PRICES.ask)}` : 'Add a comment to run the AI';
   }
   function setTimeline(open) {
     document.body.classList.toggle('tl-closed', !open);
@@ -895,7 +895,7 @@
 
     /* Run the AI on both comments: the picture and the project show it working */
     await click($('aiRun'), 700);
-    setCredits(S.credits - PRICES.ask * 2);
+    setCredits(S.credits - PRICES.ask);
     setRun('running');
     buildProjects('busy');
     document.body.classList.add('ai-busy');
@@ -1182,8 +1182,8 @@
     setTimeline(true);
     if (FEATURE !== 'ai') showSuggestions(false);
     if (FEATURE === 'overlays') {
-      // the Ask AI tab's suggestions, bigger: where the AI would put B-roll, an image or text
-      const rows = [['Show the product as B-roll', '0:14.5'], ['Add your logo over the intro', '0:29.1'], ['Overlay a price tag', '0:47.0']];
+      // the Ask AI tab's suggestions, bigger: the kinds the app really offers (hook text, B-roll, overlay)
+      const rows = [['Add hook text', '0:00.0'], ['Add a B-roll clip', '0:14.5'], ['Add an overlay', '0:29.1']];
       const sc = document.createElement('div');
       sc.id = 'ovScene';
       sc.innerHTML = '<div class="ov-title">Suggestions</div>' + rows.map(([t, at]) => `<div class="ov-row"><span class="ov-txt">${t}<i>${at}</i></span><span class="ov-plus"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg></span></div>`).join('');

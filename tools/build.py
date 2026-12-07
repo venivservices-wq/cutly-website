@@ -39,7 +39,7 @@ html = html.replace('</body>', '<script src="demo.js"></script>\n</body>')
 ver = (app / 'VERSION').read_text(encoding='utf-8').strip()
 html = re.sub(r'(href|src)="([a-z0-9-]+\.(?:css|js))(?:\?v=[^"]*)?"', rf'\1="\2?v={ver}"', html)
 # the demo script changes on its own schedule (not with the app), so it has its own cache number
-html = html.replace(f'demo.js?v={ver}', f'demo.js?v={ver}-w19').replace(f'demo-only.css?v={ver}', f'demo-only.css?v={ver}-w9')
+html = html.replace(f'demo.js?v={ver}', f'demo.js?v={ver}-w20').replace(f'demo-only.css?v={ver}', f'demo-only.css?v={ver}-w9')
 (out / 'index.html').write_text(html, encoding='utf-8')
 
 # The caption looks (the Captions style window's cards) as data: the app's own list, run once here, so the demo draws the same looks

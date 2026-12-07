@@ -83,22 +83,22 @@ PAGES = [
      'AI understands your video and adds zooms and sound effects that keep viewers watching.',
      'feature-2.webp',
      [('Zooms where they count',
-       'Cutly zooms in when you show a product or say something important.'),
+       'Cutly zooms in on important lines, like when you talk about your product.'),
       ('Sounds that fit',
        'Cutly looks through our sound library and picks the sound that best fits each moment.'),
       ('Adjust the frequency',
        'Adjust how often zooms and sounds appear to better fit your style.')],
      ['Zoom in, zoom out and punch zooms', 'A built-in sound effect library', 'Choose how many you want', 'Add or remove them on the timeline']),
     ('overlays-and-b-roll', 'Overlays and B-roll',
-     'Add images and B-roll over your footage, and let AI suggest the moments to place them.',
+     'Add images and B-roll over your footage, placed by hand or on the words you say.',
      'feature-3.webp',
      [('Upload with your video',
        'Upload an overlay or B-roll together with your video.'),
-      ('Let AI place them',
-       'Let AI choose where to place your overlays.'),
+      ('Place them on your words',
+       'Type words you say in the video, and the overlay appears when you say them.'),
       ('Keep control',
        'Change their position, size and more by hand in seconds.')],
-     ['Images and videos over your footage', 'Hook text with your pick of style', 'Move, resize and fade', 'AI suggestions for where to add them']),
+     ['Images and videos over your footage', 'Hook text with your pick of style', 'Move, resize and fade', 'Place them on the words you say']),
 ]
 
 # Pages kept here but not made or linked for now (the owner, 2026-11-22). Also take them out of the menu in public/content.js.
@@ -170,8 +170,8 @@ TEMPLATE = '''<!doctype html>
 <footer class="site-footer" id="siteFooter"></footer>
 
 <script>window.NAV_BASE = '../';</script>
-<script src="../content.js?v=86"></script>
-<script src="../chrome.js?v=11"></script>
+<script src="../content.js?v=88"></script>
+<script src="../chrome.js?v=13"></script>
 <script>
   var h = document.querySelector('.site-header');
   function s() {{ h.classList.toggle('scrolled', window.scrollY > 8); }}
