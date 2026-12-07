@@ -15,7 +15,7 @@
           <span>Continue with Google</span>
         </a>
       </div>
-      <p class="auth-legal">By continuing, you accept our <a href="terms.html">Terms of Use</a> and <a href="#">Privacy Policy</a></p>
+      <p class="auth-legal">By continuing, you accept our <a href="${BASE}terms.html">Terms of Use</a> and <a href="${BASE}privacy.html">Privacy Policy</a></p>
     </div>
   </div>
 </div>`);

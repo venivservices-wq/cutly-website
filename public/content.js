@@ -2,14 +2,14 @@
 window.SITE = {
   nav: [
     { label: 'Features', href: '#tools', side: [
-      { label: 'Guides', href: 'blog/upload-your-video-and-get-your-first-edit.html', img: 'assets/features/blog-upload.webp?v=3', text: 'How to upload your video to Cutly and get your first edit' }
+      { label: 'Guide coming soon', href: 'blog/upload-your-video-and-get-your-first-edit.html', img: 'assets/features/blog-upload.webp?v=3', text: 'How to upload your video to Cutly and get your first edit' }
     ], columns: [
       { title: 'Cut', links: [['Cut Mistakes', 'features/cut-mistakes.html'], ['Edit with Comments', 'features/edit-with-comments.html'], ['Edit with Text', 'features/edit-with-text.html'], ['Edit Using the Timeline', 'features/edit-using-the-timeline.html']] },
       { title: 'Style', links: [['Auto Captions', 'features/auto-captions.html'], ['Custom Styles', 'features/custom-styles.html']] },
       { title: 'Polish', links: [['Zooms and Sound Effects', 'features/zooms-and-sound-effects.html'], ['Overlays and B-roll', 'features/overlays-and-b-roll.html']] }
     ] },
     { label: 'Resources', href: 'blog/index.html', side: [
-      { label: 'Guides', href: 'blog/edit-your-video-with-comments.html', img: 'assets/features/blog-comments.webp?v=3', text: 'How to edit your video with comments' }
+      { label: 'Guide coming soon', href: 'blog/edit-your-video-with-comments.html', img: 'assets/features/blog-comments.webp?v=3', text: 'How to edit your video with comments' }
     ], columns: [
       { title: 'Blog', links: [['Blog home', 'blog/index.html'], ['How to get better results with Cutly', 'blog/how-to-get-better-results-with-cutly.html'], ['How to edit your video with comments', 'blog/edit-your-video-with-comments.html'], ['How to help Cutly find duplicate takes', 'blog/help-cutly-find-duplicate-takes.html']] }
     ] },
@@ -21,8 +21,8 @@ window.SITE = {
   tools: [
     { title: 'Cut Mistakes', ui: 'mistakes', text: 'Retakes, filler words and long pauses are removed automatically.' },
     { title: 'Zooms and Sound Effects', ui: 'zoomsfx', text: 'AI understands your video and automatically adds zooms and sound effects to keep viewers engaged.' },
-    { title: 'Overlays and B-roll', ui: 'overlays', text: 'Add images and B-roll over your footage, and let AI find the perfect moments to place them.' },
-    { title: 'Custom Styles', ui: 'presets', text: 'Style your own captions and set your own preferences for cuts, custom sound effects and more.' },
+    { title: 'Overlays and B-roll', ui: 'overlays', text: 'Add images and B-roll over your footage, and place them by hand or on the words you say.' },
+    { title: 'Custom Styles', ui: 'presets', text: 'Style your own captions and set your own preferences for cuts, sound effects and more.' },
     { title: 'Edit with Comments', ui: 'ai', text: 'Leave a comment at any moment, and let AI make the changes.' },
     { title: 'Edit with Text', ui: 'transcript', text: 'Delete or bring back words in your transcript, and the changes are automatically reflected in your video.' },
     { title: 'Edit Using the Timeline', ui: 'cuts', text: 'Take full control of your edits. Drag, trim, and fine-tune every clip exactly how you want.' }
@@ -43,29 +43,25 @@ window.SITE = {
     { client: 'Client Name', followers: '000K', face: 'peach', wistia: 'xyco9e53i1' }
   ],
 
-  // "Why creators choose" section: two stat cards with bars, a "no waiting" card, then perk cards.
+  // "Why creators choose" section: optional stat cards, a "no waiting" card, then perk cards.
   // A bar's `pct` is its length; `ours` marks the Cutly bar.
   why: {
-    stats: [
-      { label: 'Cost per video', title: '20x cheaper', vs: 'than an editor', dark: true,
-        from: { name: 'Editor', value: '$5.00' }, to: { name: 'Cutly', value: '$0.25' } },
-      { label: 'Time per 5 videos', title: '6x faster', vs: 'than editing by hand',
-        from: { name: 'By hand', value: '30 mins' }, to: { name: 'Cutly', value: '5 mins' } }
-    ],
+    // No number cards for now (2026-12-04): there are no prices yet and no measured speed figure to show.
+    stats: [],
     wait: {
       label: 'Turnaround',
       title: 'No more waiting on editors',
-      vs: 'No more missed deadlines',
+      vs: 'No back and forth',
       before: ['With an editor', '2 days'],
-      after: ['With Cutly', '5 min'],
+      after: ['With Cutly', 'Minutes'],
       chat: [['you', 'Hey, any update on the video?', 'Mon'], ['editor', 'Sorry, will send it tomorrow', 'Wed']],
       ready: 'Your edit is ready'
     },
     perks: [
-      { label: 'Quality', title: 'Quality you can count on', vs: 'with every single edit' },
+      { label: 'Review', title: 'See every cut', vs: 'check it before you post' },
       { label: 'Control', title: 'Easy manual edits', vs: 'change anything the AI did' },
       { label: 'Skills', title: 'No experience needed', vs: 'just upload and go' },
-      { label: 'Volume', title: 'Scales with your needs', vs: 'from 10 videos to 100' },
+      { label: 'Volume', title: 'Queue your videos', vs: 'up to 50 at a time' },
       { label: 'Hiring', title: 'Nobody to hire', vs: 'no trials or test edits' },
       { label: 'Management', title: 'Nobody to manage', vs: 'no briefs or follow-ups' }
     ]
@@ -75,21 +71,21 @@ window.SITE = {
   // The monthly price is aboutVideos x perVideo. Every card lists ALL of planFeatures (the owner: show what you do and do not get);
   // level: how many of them the plan includes, counted from the top (the rest show greyed with a dash).
   plans: [
-    { name: 'Start', credits: 200, aboutVideos: 100, perVideo: 0.25, level: 6 },
-    { name: 'Pro', credits: 400, aboutVideos: 200, perVideo: 0.30, level: 9, popular: true },
-    { name: 'Ultra', credits: 600, aboutVideos: 300, perVideo: 0.35, level: 10 }
+    { name: 'Start', credits: 200, aboutVideos: 100, perVideo: 0.25, level: 10 },
+    { name: 'Pro', credits: 400, aboutVideos: 200, perVideo: 0.35, level: 10, popular: true },
+    { name: 'Ultra', credits: 600, aboutVideos: 300, perVideo: 0.45, level: 10 }
   ],
   planFeatures: ['Cut mistakes automatically', 'Remove retakes and silences','Auto captions', 'Zooms and sound effects', 'Edit by text, comments or timeline',
-    'Overlays and B-roll', 'Queue unlimited videos', 'Presets for your style', 'Caption presets', 'Color grading'],
+    'Overlays and B-roll', 'Queue up to 50 videos at once', 'Presets for your style', 'Caption presets', 'Color grading'],
 
   faq: [
-    ['Can Cutly automatically remove duplicate takes?', 'Yes! Cutly automatically finds and removes duplicate takes. You can also remove anything else with a simple comment.'],
-    ['How many credits does a video use?', 'Credits are used whenever you ask Cutly’s AI to perform a task. A first edit usually costs 2 credits, while comments can cost anywhere from 0 to 1 credit.'],
-    ['How many videos can I upload?', 'You can add unlimited videos to the queue. Cutly will process them in batches until they’re all finished.'],
+    ['Can Cutly automatically remove duplicate takes?', 'Yes. Cutly finds and removes duplicate takes automatically. It can miss one, so check the edit. You can remove anything else with a comment, the transcript or the timeline.'],
+    ['How many credits does a video use?', 'Credits are used when Cutly’s AI works on your video. A first edit uses 2 credits. Running the AI on your comments uses 1 credit for all of them together, and some simple changes are free.'],
+    ['How many videos can I upload?', 'You can add up to 50 videos at a time, each up to 5 minutes long and 1 GB. Cutly edits them a few at a time, as long as you have credits and keep the tab open.'],
     ['Can I customize my videos?', 'Yes! You can create your own caption styles, save custom cut presets, and much more.'],
     ['Do I need video editing experience to use Cutly?', 'Not at all! Cutly does the hard work for you. Just tell it what you want, and let AI handle the rest.'],
     ['Can I make manual edits to my videos?', 'Yes! You can use comments or the timeline, depending on how much control you want.'],
-    ['Can Cutly make mistakes?', 'Cutly helps you or your editor work 6x faster, but it can still make mistakes, so a person should review the final edit. You can reduce the number of mistakes by reading <a href="blog/how-to-get-better-results-with-cutly.html" style="text-decoration:underline">How to get better results with Cutly</a>.']
+    ['Can Cutly make mistakes?', 'Yes. Cutly can make mistakes, so a person should review the final edit. A guide on getting better results is <a href="blog/how-to-get-better-results-with-cutly.html" style="text-decoration:underline">coming soon</a>.']
   ],
 
   // Real reviews, given by the owner (2026-11-14), shown as written. text: the review, mark: the words highlighted,
@@ -104,8 +100,8 @@ window.SITE = {
   // Footer columns: [label, link]
   footer: [
     { title: 'Product', links: [['Features', '#tools'], ['Reviews', '#reviews'], ['Pricing', '#pricing']] },
-    { title: 'Company', links: [['Resources', 'blog/index.html'], ['Help Center', '#'], ['Contact', 'contact.html']] }
+    { title: 'Company', links: [['Resources', 'blog/index.html'], ['Contact', 'contact.html']] }
   ],
   tagline: 'The AI Powered Video Editor That Does the Hard Work for You.',
-  legal: ['Terms of Use', 'Privacy Policy', 'Cookie Policy']
+  legal: ['Terms of Use', 'Refund Policy', 'Privacy Policy', 'Cookie Policy']
 };

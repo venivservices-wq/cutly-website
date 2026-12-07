@@ -19,20 +19,12 @@
   /* Example videos: one straight row, side by side. Only the ones on screen play (muted, looping); a click turns one's sound on. */
   $('showcaseList').innerHTML = S.showcase.map((c) => `<div data-gsap-slider-item="" class="gsap-slider__item"><div class="product-card"><div class="product-card__before"></div><video muted loop playsinline preload="none" data-wistia="${c.wistia}"></video></div></div>`).join('');
   const showcaseVideos = [...document.querySelectorAll('#showcaseList video')];
-  // Only an https address on Wistia's own hosts may become a video file or a cover picture
-  const wistiaUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' && /(^|\.)wistia\.(com|net)$/.test(x.hostname) ? x.href : ''; } catch (e) { return ''; } };
-  for (const id of new Set(S.showcase.map((c) => c.wistia))) {
-    fetch(`https://fast.wistia.com/embed/medias/${id}.json`).then((r) => r.json()).then(({ media }) => {
-      const assets = Array.isArray(media && media.assets) ? media.assets : [];
-      const mp4s = assets.filter((a) => a.container === 'mp4' && wistiaUrl(a.url)).sort((a, b) => a.height - b.height);
-      const file = mp4s.find((a) => a.height >= 540) || mp4s[mp4s.length - 1];
-      const still = assets.find((a) => a.type === 'still_image' && wistiaUrl(a.url));
-      showcaseVideos.filter((v) => v.dataset.wistia === id).forEach((v) => {
-        if (still) v.poster = still.url;
-        if (file) { v.src = file.url; if (v.dataset.on) v.play().catch(() => {}); }
-      });
-    }).catch(() => { /* the dark card stays as it is */ });
-  }
+  // The example video and its cover picture are files on this site (no outside player or host)
+  showcaseVideos.forEach((v) => {
+    v.poster = 'assets/showcase.jpg';
+    v.src = 'assets/showcase.mp4';
+    if (v.dataset.on) v.play().catch(() => {});
+  });
 
   /* The site's painted card backgrounds, used by the reviews, the why section and pricing. Each is a small landscape: a sky, a misty band and a wavy hill,
      blurred together so the horizon glows. Colors per card: [sky top, sky bottom, mist, hill]. */
@@ -96,7 +88,7 @@
       head.addEventListener('mouseenter', () => {
         if (tool.classList.contains('open')) return;
         // the finished picture of the row, a small image: no live frame is loaded on hover
-        preview.innerHTML = `<img class="tool-img" src="assets/features/feature-${i + 1}.webp?v=9" width="1240" height="776" alt="">`;
+        preview.innerHTML = `<img class="tool-img" src="assets/features/feature-${i + 1}.webp?v=10" width="1240" height="776" alt="">`;
         preview.classList.add('show');
       });
       head.addEventListener('mousemove', (e) => { preview.style.translate = `${e.clientX + 28}px ${e.clientY - 80}px`; });
@@ -136,6 +128,7 @@
     <div class="reviewer">${r.photo ? `<img class="art" src="${r.photo}" width="40" height="40" alt="" loading="lazy">` : sceneHtml(r.face, i + 40)}<span>${r.name}${r.followers ? `<small>${r.followers} followers</small>` : r.text ? '' : '<small>000K followers</small>'}</span></div>
   </article>`).join('');
 
+  /* Pricing (2026-12-07): the prices are shown again; publish this together with switching payments on in the app. They must equal the app's plans (its migration 39). */
   /* Pricing: a gray card, a split card with a painted top, and a black card. Each lists its credits, then every feature (ticked or greyed), so the rows line up across all three. */
   const tick = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.6"/></svg>';
   const dash = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/></svg>';
@@ -146,7 +139,7 @@
         <p class="plan-videos">${p.credits} credits a month</p>
       </div>
       <div class="plan-body">
-        <a class="btn btn-lg plan-btn" href="#try">Choose ${p.name}</a>
+        <a class="btn btn-lg plan-btn" href="https://app.cutlyai.app/?signin=google" rel="noopener">Get started</a>
         <ul><li>${tick}${p.credits} credits (around ${p.aboutVideos} videos)</li>${S.planFeatures.map((f, n) => (n < p.level ? `<li>${tick}${f}</li>` : `<li class="off">${dash}${f}</li>`)).join('')}</ul>
       </div>
     </article>`).join('');
