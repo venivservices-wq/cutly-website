@@ -1334,7 +1334,7 @@
   // The demo is a product film the visitor chose to open the page for, so it plays even with the system's reduced-motion setting on
   addEventListener('message', (e) => {
     // Only the page that frames us may control the demo
-    if (e.source !== window.parent || (location.origin !== 'null' && e.origin !== location.origin)) return;
+    if (e.source !== window.parent || (location.protocol !== 'file:' && location.origin !== 'null' && e.origin !== location.origin)) return;
     if (e.data !== 'demo-play' && e.data !== 'demo-pause') return;
     paused = e.data === 'demo-pause';
     if (S.playing) videoCall((v) => (paused ? v.pause() : v.play()));
@@ -1352,5 +1352,5 @@
   });
   // phone layout: the app's Edit view is shown, so the timeline is open under the video (the owner, 2026-11-19)
   if (location.search.includes('phone')) { document.body.classList.add('demo-phone', 'm-edit'); document.body.classList.remove('tl-closed'); }
-  if (window.parent !== window) window.parent.postMessage('demo-ready', location.origin === 'null' ? '*' : location.origin);
+  if (window.parent !== window) window.parent.postMessage('demo-ready', location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin);
 })();
