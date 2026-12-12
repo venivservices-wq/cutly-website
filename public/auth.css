@@ -36,3 +36,17 @@
 .auth-left { display: none; }
 .auth-box { grid-template-columns: minmax(0, 1fr); width: min(480px, 100%); height: auto; max-height: 100%; overflow-y: auto; }
 .auth-right { padding: 56px 24px 32px; }
+
+/* Bigger and plain neutral, no blue tint (the owner, 2026-12-12) */
+.auth { background: rgba(0, 0, 0, .55); }
+.auth-box { --ink: #111; --muted: #666; --faint: #999; --line: rgba(0, 0, 0, .13); width: min(560px, 100%); background: #fff; }
+.auth-right { padding: 64px 56px 44px; }
+.auth-logo { width: 60px; height: 60px; margin-bottom: 18px; }
+.auth-right h2 { margin-bottom: 34px; font-size: clamp(24px, 2.6vw, 30px); }
+.auth-btn { min-height: 56px; font-size: 16px; font-weight: 600; }
+.auth-btn:hover { border-color: rgba(0, 0, 0, .32); background: #f7f7f7; }
+.auth-close { border-color: #e8e8e8; background: #f3f3f3; }
+.auth-close:hover { border-color: #dcdcdc; background: #eaeaea; }
+.auth-options { gap: 16px; }
+.auth-legal { margin-top: 28px; }
+@media (max-width: 600px) { .auth-right { padding: 56px 24px 32px; } }
