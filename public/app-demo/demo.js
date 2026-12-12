@@ -944,6 +944,28 @@
     await sleep(700);
   }
 
+  // The website's big demo shows one thing, over and over: the AI editing, on the video and in the chat, as the app shows it
+  // (the owner, 2026-12-12: no pointer and no other animations for now; story() above is kept for later)
+  async function editingLoop() {
+    reset();
+    $('aiList').innerHTML = '';
+    addMessage('ai', READY[0]);
+    { const c = addMessage('me', 'Add a zoom here', fmt(3.6)); c.classList.add('done'); }
+    const word = addMessage('working').querySelector('.ai-progress-word');
+    setRun('running');
+    buildProjects('busy');
+    document.body.classList.add('ai-busy');
+    $('aiWorkTitle').textContent = 'AI is editing';
+    $('aiWorkBar').classList.add('busy');
+    $('aiWorkPct').textContent = '';
+    $('aiWorkTime').textContent = '';
+    $('aiWorkStep').textContent = 'Working on your video';
+    for (let i = 1; ; i++) {
+      await sleep(1400);
+      word.textContent = WORK_WORDS[i % WORK_WORDS.length];
+    }
+  }
+
   /* Start */
   cursor = document.createElement('div');
   cursor.className = 'demo-cursor';
@@ -1340,14 +1362,7 @@
     if (S.playing) videoCall((v) => (paused ? v.pause() : v.play()));
     if (!paused && !started) {
       started = true;
-      (async () => {
-        cursor.style.transition = 'none';
-        cursor.style.transform = 'translate(46vw, 60vh)';
-        await sleep(60);
-        cursor.classList.add('on');
-        await sleep(800);
-        for (;;) await story();
-      })();
+      editingLoop();
     }
   });
   // phone layout: the app's Edit view is shown, so the timeline is open under the video (the owner, 2026-11-19)
