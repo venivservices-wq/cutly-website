@@ -10,18 +10,18 @@
 .auth-pic { display: none; }
 .auth-scaler::after { content: ""; position: absolute; inset: -20px; border: 20px solid #edf0f5; border-radius: 34px; pointer-events: none; }
 .auth-right { position: relative; display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 36px clamp(24px, 3.4vw, 48px); overflow-y: auto; }
-.auth-close { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--muted); transition: background .2s, color .2s; }
-.auth-close:hover { color: var(--ink); background: rgba(11, 14, 20, .07); }
+.auth-close { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #e6e8ee; border-radius: 50%; background: #f1f2f6; color: var(--ink); transition: background .2s, border-color .2s; }
+.auth-close:hover { background: #e7e9ef; border-color: #dadde5; }
 .auth-logo { flex: none; align-self: center; margin-bottom: 12px; }
 .auth-right h2 { margin-bottom: 24px; text-align: center; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
-.auth-options { display: flex; flex-direction: column; gap: 10px; }
+.auth-options { display: flex; flex-direction: column; gap: 14px; }
+.auth-or { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .auth-btn { text-decoration: none; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 10px 52px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 15px; font-weight: 500; color: var(--ink); transition: background .2s, border-color .2s; }
 .auth-btn:hover { border-color: rgba(11, 14, 20, .32); background: var(--panel); }
 .auth-btn svg { position: absolute; left: 18px; top: 50%; width: 22px; height: 22px; transform: translateY(-50%); }
-.auth-btn.primary { border-color: var(--ink); color: #fff; background: var(--ink); }
-.auth-btn.primary:hover { background: #2a2a2a; }
 .auth-legal { margin-top: 20px; text-align: center; font-size: 13px; line-height: 1.45; color: var(--faint); }
-.auth-legal a { color: var(--muted); text-decoration: underline; }
+.auth-legal a { color: var(--blue); text-decoration: underline; }
 .auth-legal a:hover { color: var(--blue); }
 @keyframes auth-fade { from { opacity: 0; } }
 @keyframes auth-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }

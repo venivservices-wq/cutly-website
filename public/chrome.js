@@ -76,9 +76,9 @@
 
   /* The login window (auth.css + auth.js): every Log in button, on every page, opens it */
   const authCss = document.createElement('link');
-  authCss.rel = 'stylesheet'; authCss.href = BASE + 'auth.css?v=8';
+  authCss.rel = 'stylesheet'; authCss.href = BASE + 'auth.css?v=9';
   document.head.appendChild(authCss);
   const authJs = document.createElement('script');
-  authJs.src = BASE + 'auth.js?v=6';
+  authJs.src = BASE + 'auth.js?v=7';
   document.body.appendChild(authJs);
 })();
