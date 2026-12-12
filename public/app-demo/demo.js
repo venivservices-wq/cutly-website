@@ -699,15 +699,15 @@
     document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name));
     document.querySelectorAll('#panel .tab').forEach((t) => t.classList.toggle('on', t.id === 'tab-' + name));
   }
-  const AI_MARK = '<span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M7 2l1.5 4.5L13 8l-4.5 1.5L7 14l-1.5-4.5L1 8l4.5-1.5zM12.5 1l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/></svg></span>';
+  const AI_MARK = '<span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" style="stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10Z" transform="translate(12 12) scale(.9) translate(-12 -12)"/></svg></span>';
   const TICK = '<svg class="ai-tick" viewBox="0 0 16 16" aria-label="Done"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   function addMessage(kind, text, stamp) {
     const el = document.createElement('div');
     if (kind === 'me') {
       el.className = 'msg me';
-      el.innerHTML = '<div class="bubble"><div class="ai-text"></div></div><div class="msg-meta"><button class="ai-stamp" type="button" tabindex="-1"></button></div>';
+      el.innerHTML = '<div class="bubble"><div class="ai-text"></div></div><div class="msg-meta"><button class="ai-stamp" type="button" tabindex="-1"><i class="stamp-at">at</i><span></span></button></div>';
       el.querySelector('.ai-text').textContent = text;
-      el.querySelector('.ai-stamp').textContent = stamp;
+      el.querySelector('.ai-stamp span').textContent = stamp;
     } else if (kind === 'working') {
       el.className = 'msg ai';
       el.innerHTML = '<div class="ai-progress"><span class="typing"><i></i><i></i><i></i></span><span class="ai-progress-word"></span></div>';
@@ -748,7 +748,7 @@
     run.disabled = state !== 'ready' && state !== 'edit';
     if (state === 'running') run.innerHTML = '<span class="ai-spin"></span><span>AI is editing</span>';
     else if (state === 'edit') run.textContent = `Edit with AI · ${credits(PRICES.edit)}`;
-    else run.textContent = state === 'ready' ? `Run AI on ${n} comment${n > 1 ? 's' : ''} · ${credits(PRICES.ask)}` : 'Add a comment to run the AI';
+    else run.textContent = state === 'ready' ? `Run ${n} comment${n > 1 ? 's' : ''} · ${credits(PRICES.ask)}` : 'Add a comment to run';
   }
   function setTimeline(open) {
     document.body.classList.toggle('tl-closed', !open);
@@ -955,14 +955,15 @@
     setRun('running');
     buildProjects('busy');
     document.body.classList.add('ai-busy');
+    for (const el of [document.querySelector('.transport'), $('undo'), $('redo')]) el.classList.add('ai-grey');   // nothing can be pressed while the AI edits
     $('aiWorkTitle').textContent = 'AI is editing';
     $('aiWorkBar').classList.add('busy');
     $('aiWorkPct').textContent = '';
-    $('aiWorkTime').textContent = '';
-    $('aiWorkStep').textContent = 'Working on your video';
-    for (let i = 1; ; i++) {
-      await sleep(1400);
-      word.textContent = WORK_WORDS[i % WORK_WORDS.length];
+    $('aiWorkStep').textContent = "Waiting for the AI's edit...";
+    for (let n = 0, i = 0; ; n++) {
+      $('aiWorkTime').textContent = `Time elapsed: 0 min ${String(n % 60).padStart(2, '0')} s`;
+      if (n % 2 === 0) word.textContent = WORK_WORDS[i++ % WORK_WORDS.length];
+      await sleep(1000);
     }
   }
 
