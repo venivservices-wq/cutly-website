@@ -1,32 +1,32 @@
-/* Phones. Same look as the desktop editor, laid out for a narrow screen:
-   the video on top, the chat's box (suggestions, write a change, Run AI) right under it, nothing else.
-   Two round buttons at the right of the video: Chat (the whole chat, as a sheet) and Edit (play bar extras + timeline).
-   Desktop is untouched: every rule sits in the media query, the .m-only pieces are hidden elsewhere.
-   Look rules: STYLE.md (flat, no borders, no shadows, no gradients). Loaded last on purpose. */
+
+
+
+
+
 .m-only { display: none; }
-:root { --m-css: 1; }   /* marker: index.html fetches this sheet again if the page loaded without it */
-.qn-ic, .qn-sub, .fail-why { display: none; }   /* the bigger out-of-credits notice is a phone thing */
-@media (min-width: 821px) { #mProjects, .m-only { display: none !important; } }   /* the hamburger and the other phone pieces never show on desktop */
+:root { --m-css: 1; }
+.qn-ic, .qn-sub, .fail-why { display: none; }
+@media (min-width: 821px) { #mProjects, .m-only { display: none !important; } }
 
 @media (max-width: 0px) {
   :root { --accent: #cfcfcf; }
   #play, #aiAdd, #aiRun { background: #cfcfcf !important; border-color: #cfcfcf !important; color: #0a0a0a !important; }
   #aiRun.idle { background: transparent !important; }
-  :root { --m-tl-h: min(40dvh, 290px); --m-bg: #010101; }   /* the desktop's background: top bar, chat box area */
-  html, body { height: 100dvh; overscroll-behavior-x: none; }   /* no swipe-back from the page edge where the browser lets us stop it */
+  :root { --m-tl-h: min(40dvh, 290px); --m-bg: #010101; }
+  html, body { height: 100dvh; overscroll-behavior-x: none; }
   body { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; overscroll-behavior-y: auto; background: var(--m-bg); }
   .layout { background: var(--m-bg); }
   .m-only { display: inline-flex; }
   button, select, [role="button"] { touch-action: manipulation; }
-  textarea, input[type="text"], input[type="search"], input[type="number"], select { font-size: 16px !important; }   /* no zoom-in on focus (iOS) */
+  textarea, input[type="text"], input[type="search"], input[type="number"], select { font-size: 16px !important; }
 
-  /* ---- top bar: no bar. Small round buttons float over the video (logo = projects at the left;
-     undo, redo, export and ... at the right), so the video gets the whole height. */
-  .topbar { position: relative; flex: 0 0 auto; z-index: 30; padding: 8px 10px 8px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); gap: 6px; min-height: 0; background: var(--m-bg) !important; border-bottom: 0 !important; }   /* its own row ABOVE the video: nothing sits on the picture */
+
+
+  .topbar { position: relative; flex: 0 0 auto; z-index: 30; padding: 8px 10px 8px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); gap: 6px; min-height: 0; background: var(--m-bg) !important; border-bottom: 0 !important; }
   .topbar > * { pointer-events: auto; }
   .topbar .spacer { pointer-events: none; }
   .brand-d { display: none !important; }
-  .topbar .brand, .topbar button#render, .topbar .app-version, .topbar .ai-mode, .topbar #trainSave { display: none !important; }
+  .topbar .brand, .topbar button#render, .topbar .app-version , .topbar .ai-mode, .topbar #trainSave  { display: none !important; }
   .topbar #mProjects, .topbar .m-ic, .topbar #moreBtn { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #f2f2f2; }
   .topbar #mProjects svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   .topbar .m-ic svg, .topbar #moreBtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -37,27 +37,27 @@
   .topbar .m-ic:active, .topbar #moreBtn:active { background: rgba(255,255,255,0.16); }
   .more .dd-menu { min-width: 220px; }
   .topbar .menu-item { padding: 12px 12px; font-size: 14px; }
-  /* no project open (the new project page): a normal bar again, with the name */
-  body.no-project .topbar { padding: 6px 8px; position: absolute; top: 0; left: 0; right: 0; background: transparent !important; pointer-events: auto; min-height: 48px; outline: 0; }   /* no bar: the light runs to the top, as on desktop */
+
+  body.no-project .topbar { padding: 6px 8px; position: absolute; top: 0; left: 0; right: 0; background: transparent !important; pointer-events: auto; min-height: 48px; outline: 0; }
   body.no-project .topbar .brand { display: flex !important; position: static; transform: none; font-size: 14px; }
   body.no-project .topbar .m-ic { display: none !important; }
   body.no-project .topbar #mProjects, body.no-project .topbar #moreBtn { background: transparent; }
 
-  /* ---- one column: the video, the timeline row (closed until Edit), the chat box */
+
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--m-tl-h) auto; }
   body.tl-closed .layout { grid-template-rows: minmax(0, 1fr) 0px auto; }
   .splitter { display: none !important; }
   .stage, body.no-project .stage { grid-column: 1; grid-row: 1; padding: 6px 8px; }
-  body:not(.no-project) .stage { padding-top: 4px; }   /* the top of the video always stays on screen */
+  body:not(.no-project) .stage { padding-top: 4px; }
   body:not(.no-project) .stage, body.tl-closed:not(.no-project) .stage { padding-bottom: 6px; }
   .timeline-wrap { grid-column: 1; grid-row: 2; height: var(--m-tl-h); border-top: 0; padding-bottom: 6px; }
   body.no-project .stage { grid-row: 1 / 3; }
-  body.tl-closed .timeline-wrap { height: 0; visibility: hidden; padding: 0; }   /* closed: it must not hang over the chat box */
-  body:not(.no-project) .stage { background: #050505; }   /* behind the video, as on desktop */
-  .tl-toggle, body.tl-closed .tl-toggle { display: none !important; }   /* the Edit button opens the timeline */
+  body.tl-closed .timeline-wrap { height: 0; visibility: hidden; padding: 0; }
+  body:not(.no-project) .stage { background: #050505; }
+  .tl-toggle, body.tl-closed .tl-toggle { display: none !important; }
 
-  /* ---- the video and its play bar: play + time; Preview edit and Add only while editing */
-  .player { gap: 6px; width: 100%; position: relative; --m-rw: min(100%, max(var(--m-fw, 100%), 320px)); }   /* the row is the video's width, but never narrower than its buttons need */
+
+  .player { gap: 6px; width: 100%; position: relative; --m-rw: min(100%, max(var(--m-fw, 100%), 320px)); }
   .frame { max-width: 100%; }
   .preview-making { display: none !important; }
   .transport { gap: 12px; padding: 4px 16px 4px 4px; }
@@ -68,33 +68,34 @@
   body.m-edit .transport .stage-plus { display: inline-flex; width: 36px; padding: 0; margin-left: 0; justify-content: center; }
   .transport .stage-plus span { display: none; }
 
-  /* smaller play bar, to save room */
+
   .transport { gap: 8px !important; padding: 3px 12px 3px 3px !important; background: rgba(14,14,14,0.92) !important; }
   .transport .playbtn { width: 30px !important; height: 30px !important; }
   .transport .playbtn svg { width: 13px !important; height: 13px !important; }
   .transport .time { font-size: 11px !important; }
   body.m-edit .transport .stage-plus { width: 30px; height: 30px; }
 
-  /* ---- Chat and Edit: small buttons on the play bar's row, at the right, so the video gets the whole width and height */
+
   .m-fabs { position: absolute; right: calc((100% - var(--m-rw)) / 2); bottom: 0; z-index: 7; flex-direction: row; align-items: center; gap: 6px; height: 36px; }
   .m-fab { width: auto; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(255,255,255,0.06); display: flex; flex-direction: row; align-items: center; gap: 6px; color: #f2f2f2; font-size: 12.5px; font-weight: 600; }
   .m-fab i { width: auto; height: auto; background: none; border-radius: 0; color: inherit; display: grid; place-items: center; }
   .m-fab svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .m-fab:active { background: rgba(255,255,255,0.14); }
-  .m-fab:disabled { opacity: 0.35; pointer-events: none; }   /* Edit and Chat wait for the first AI edit */
+  .m-fab:disabled { opacity: 0.35; pointer-events: none; }
   #mEditBtn .i-done { display: none; }
-  /* Done (the owner, 2026-11-19): white square button, 36 px, 6 px corners, no X icon, no border */
+
   body.m-edit #mEditBtn { background: #f2f2f2; color: #111; border-radius: 6px; padding: 0 14px; font-size: 14px; font-weight: 500; }
   body.m-edit #mEditBtn:active { background: #d9d9dc; }
   body.m-edit #mEditBtn .i-edit, body.m-edit #mEditBtn .i-done, body.m-edit #mEditBtn i { display: none; }
   body.ai-busy .m-fabs { display: none; }
   body.m-edit #mChatBtn { display: none; }
-  /* Chat: grayish white, on the right */
-  #mChatBtn { order: 2; background: #cfcfcf; color: #0b0b0b; }
-  #mChatBtn:active { background: #b9b9b9; }
+
+  #mChatBtn { order: 2; }
+  #mChatBtn.has-comment { background: #cfcfcf; color: #0b0b0b; }
+  #mChatBtn.has-comment:active { background: #b9b9b9; }
   #mEditBtn { order: 1; }
   .transport { align-self: flex-start; margin-left: calc((100% - var(--m-rw)) / 2); height: 36px; box-sizing: border-box; max-width: calc(var(--m-rw) - 150px); }
-  body.m-edit .transport { width: calc(100% - 94px); margin-left: 2px; max-width: none; gap: 6px; }   /* editing: the bar gets the full width, Done sits at the right */
+  body.m-edit .transport { width: calc(100% - 94px); margin-left: 2px; max-width: none; gap: 6px; }
   body.m-edit .m-fabs { right: 2px; }
   body.m-edit .transport .time { font-size: 11px; }
   .selbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
@@ -102,43 +103,43 @@
   .selbar > * { flex: none; }
   .timeline-scroll { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
 
-  /* ---- the chat box under the video: only what the desktop chat shows at its bottom
-     (suggestions, write a change, Run AI), fitted to the width */
-  .panel, body.m-chat .panel { background: var(--m-bg) !important; background-image: none !important; }   /* the desktop panel has a gradient */
+
+
+  .panel, body.m-chat .panel { background: var(--m-bg) !important; background-image: none !important; }
   .panel { grid-column: 1; grid-row: 3; border-left: 0; background: var(--m-bg); }
-  body.m-edit:not(.m-chat) .panel { display: none; }   /* editing: video + tools, the chat box comes back after */
+  body.m-edit:not(.m-chat) .panel { display: none; }
   body:not(.m-chat) .panel > .tabs, body:not(.m-chat) .panel > .tabs-bar, body:not(.m-chat) .panel > .m-sheet-head,
   body:not(.m-chat) .panel > .tab:not(#tab-ai), body:not(.m-chat) #tab-ai .ai-head,
   body:not(.m-chat) #tab-ai .ai-scroll, body:not(.m-chat) #tab-ai .ai-empty { display: none !important; }
   body:not(.m-chat) #tab-ai { display: flex !important; flex-direction: column; padding: 0; overflow: visible; flex: none; }
   body:not(.m-chat) #tab-ai .ai-foot { padding: clamp(0.7rem, 1.8dvh, 1.1rem) 10px 4px; padding-bottom: max(10px, env(safe-area-inset-bottom)); gap: 8px; }
-  #tab-ai #aiRun.idle, body:not(.m-chat) #tab-ai #aiRun.running { display: none !important; }   /* with open comments the Run button shows right under the box (owner, 2026-11-20): comments are typed one after another, the chat stays closed */
-  body:not(.m-chat) #tab-ai #aiSugs { display: none !important; }   /* suggestions only show in the open chat */
+  #tab-ai #aiRun.idle, body:not(.m-chat) #tab-ai #aiRun.running { display: none !important; }
+  body:not(.m-chat) #tab-ai #aiSugs { display: none !important; }
   body:not(.m-chat) .peek { max-height: 34dvh; }
   body.m-typing #tab-ai #aiSugs, body.m-typing #tab-ai .ai-empty { display: none !important; }
   html body.m-typing:not(.m-chat) .topbar { display: none !important; }
-  html body.m-typing:not(.m-chat):not(.m-edit) .m-fabs { display: none !important; }   /* typing: the Edit / Chat buttons step aside too, so the keyboard leaves the video room */   /* typing a comment on the video: the menu / undo / Export bar steps aside for more room (owner, 2026-11-19) */   /* typing: nothing but the message */
+  html body.m-typing:not(.m-chat):not(.m-edit) .m-fabs { display: none !important; }
   #tab-ai .ai-compose textarea { max-height: 40dvh !important; overflow-y: auto; }
 
   body:not(.m-chat) .ai-compose textarea { min-height: 28px; }
 
-  /* ---- the whole chat: just Ask AI, a full screen page that slides in from the right */
+
   .m-backdrop { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,0.55); opacity: 0; pointer-events: none; transition: opacity 0.25s; }
-  body.m-projects .m-backdrop { opacity: 1; pointer-events: auto; background: rgba(0,0,0,0.65); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }   /* the page behind the open drawer: darker and blurred */
+  body.m-projects .m-backdrop { opacity: 1; pointer-events: auto; background: rgba(0,0,0,0.65); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
   body.m-chat .panel { position: fixed; inset: 0; bottom: var(--m-kb, 0px); z-index: 60; height: auto; border-radius: 0; background: var(--m-bg);
     padding-top: env(safe-area-inset-top); background: var(--m-bg); animation: m-in 0.28s cubic-bezier(0.4, 0, 0.2, 1); }
   @keyframes m-in { from { transform: translateX(100%); } to { transform: none; } }
   body.ai-busy .panel { display: none; }
-  body:not(.m-edit) .panel > .tabs-bar, body:not(.m-edit) .panel > .tabs, body:not(.m-edit) .panel > .tab:not(#tab-ai) { display: none !important; }   /* the phone chat is Ask AI only */
+  body:not(.m-edit) .panel > .tabs-bar, body:not(.m-edit) .panel > .tabs, body:not(.m-edit) .panel > .tab:not(#tab-ai) { display: none !important; }
   .m-sheet-head { display: flex; flex: none; position: relative; align-items: center; justify-content: flex-start; gap: 10px; height: 50px; padding: 0 10px; margin-top: max(0.5rem, 1.2dvh); touch-action: pan-y; }
   .m-grab { font-size: 15px; font-weight: 600; color: #f2f2f2; line-height: 1; }
   .m-sheet-x { position: static; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: #101011; color: #fff; align-items: center; justify-content: center; display: inline-flex; }
   .m-sheet-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  body.m-chat #tab-ai .ai-head { display: none; }   /* the page head says it */
+  body.m-chat #tab-ai .ai-head { display: none; }
   body.m-chat #tab-ai .ai-foot { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
   .panel .tab { min-height: 0; }
 
-  /* ---- smaller parts in the chat box, to save room (sizes only; the look is the desktop one) */
+
   #tab-ai .ai-foot { gap: 6px; }
   #tab-ai .ai-compose { min-height: 0 !important; padding: 8px 8px 8px 12px !important; row-gap: 4px !important; border-radius: 12px !important; }
   #tab-ai .ai-compose textarea { min-height: 4.5rem !important; font-size: 16px !important; line-height: 1.4 !important; }
@@ -152,17 +153,17 @@
   #tab-ai .ai-sug-text { font-size: 0.85rem; line-height: 1.4; }
   #tab-ai .ai-sug .ai-stamp { font-size: 0.72rem; padding: 0.08rem 0.35rem; }
   #tab-ai .ai-sug-plus { width: 2.1rem; height: 2.1rem; border-radius: 0.5rem; }
-  #tab-ai .ai-sug-plus { background: #cfcfcf; }   /* a greyer white */
+  #tab-ai .ai-sug-plus { background: #cfcfcf; }
   #tab-ai .ai-sug-plus svg { width: 1rem; height: 1rem; }
   #tab-ai #aiSugs .ai-sugs-in, #tab-ai .ai-sugs { gap: 0.3rem; }
-  #tab-ai .ai-run { height: 52px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; background: #cfcfcf !important; color: #0a0a0a !important; opacity: 1 !important; }   /* taller, easy to see, grayish white */
+  #tab-ai .ai-run { height: 52px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; background: #cfcfcf !important; color: #0a0a0a !important; opacity: 1 !important; }
   #tab-ai .ai-run::before { width: 16px; height: 16px; }
 
-  /* ---- the project list: a drawer from the left */
+
   .videos { position: fixed; left: 0; top: 0; bottom: 0; z-index: 70; width: min(86vw, 340px); grid-row: auto; border-right: 0; background: #000000 !important;
     padding-top: max(12px, env(safe-area-inset-top)); transform: translateX(-102%); visibility: hidden; transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0.28s; }
   body.m-projects .videos { transform: none; visibility: visible; transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s; }
-  /* the project list's scrollbar: the desktop's slim one, 3 px from the drawer's edge, clear of the cards */
+
   .videos #videoList { margin-right: -7px !important; padding-right: 7px !important; scrollbar-width: auto !important; scrollbar-color: auto !important; }
   .videos #videoList::-webkit-scrollbar { width: 6px; }
   .videos #videoList::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
@@ -170,27 +171,27 @@
   .videos #videoList::-webkit-scrollbar-thumb { background: #262626; border-radius: 6px; border: 1px solid transparent; background-clip: padding-box; }
   .m-drawer-brand { display: flex; align-items: center; gap: 9px; padding: 4px 10px 14px; font-size: 16px; font-weight: 600; color: #f2f2f2; }
   .m-drawer-brand img { height: 20px; width: auto; }
-  .videos .video-item .item-more { opacity: 1 !important; visibility: visible !important; }   /* no hover on a phone: the ... always shows */
-  .videos .video-item .item-text { padding-right: 38px; }   /* a long name stops before the ... */
+  .videos .video-item .item-more { opacity: 1 !important; visibility: visible !important; }
+  .videos .video-item .item-text { padding-right: 38px; }
   .videos .side-head .iconbtn { width: 38px; height: 38px; }
 
-  /* ---- the new project page and popups fit the width */
+
   .np-inner, .np-card { max-width: 100%; }
   .empty:has(> .newpage:not(.hidden)) { padding-top: 64px !important; padding-bottom: 24px !important; }
-  /* the blog: small rows one under the other, no arrows */
+
   .np-blog { width: 100% !important; margin: 28px 0 0 !important; }
   .np-blog.has-arrow .np-blog-head, .np-blog-head { padding: 0 2px !important; margin-bottom: 10px; }
   .np-posts-wrap { display: block; }
   .np-posts { flex-direction: column; gap: 8px; overflow: visible; scroll-snap-type: none; }
   .np-prev, .np-next { display: none !important; }
   .np-post { flex: none; width: 100%; display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: 14px; padding: 6px; border-radius: 12px; }
-  .np-art { grid-row: 1 / 3; width: 150px; margin: 0; border-radius: 8px; aspect-ratio: 32 / 15; }   /* phones only: every picture in the website's 32:15 shape */
-  .np-post b { grid-row: 1 / 3; align-self: center; min-height: 0; padding: 0; font-size: 13.5px; line-height: 1.3; }   /* the title sits in the middle of the picture's height */
+  .np-art { grid-row: 1 / 3; width: 150px; margin: 0; border-radius: 8px; aspect-ratio: 32 / 15; }
+  .np-post b { grid-row: 1 / 3; align-self: center; min-height: 0; padding: 0; font-size: 13.5px; line-height: 1.3; }
   .np-desc { display: none; }
   .modal-box, .xp-box, .ovwin-card { max-width: calc(100vw - 20px); }
 
-  .ai-empty > span { display: none !important; }   /* empty chat: just the icon and "No comments yet" */
-  /* the timeline's top strip must fit a phone: undo / redo live in the top row already, the Help text and the Basic / Pro switch are dropped */
+  .ai-empty > span { display: none !important; }
+
   .timeline-wrap .selbar { max-width: 100%; box-sizing: border-box; gap: 8px; padding-left: 10px; padding-right: 10px; overflow: hidden; }
   .timeline-wrap .selbar .history, .timeline-wrap .selbar .viewtoggle, .timeline-wrap .tl-help span { display: none !important; }
   .timeline-wrap .tl-zoom { flex: 1 1 auto; min-width: 0; max-width: 100%; }
@@ -198,17 +199,17 @@
   .timeline-wrap .timeline-scroll { max-width: 100%; overflow-x: auto; }
 }
 
-/* Phones: Storage, Plan, Help, Settings and Profile under the projects, as on desktop; popups always above the drawer */
+
 @media (max-width: 0px) {
   .videos { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .videos .side-nav { flex: none; padding-bottom: 10px; }
-  #projMenu, .sel-menu, .dd-menu, .modal, .dlg-back { z-index: 90 !important; }
-  /* Settings opens Upload Preferences as a full page, like the chat */
+  #projMenu, .sel-menu, .dd-menu, .modal:not(.dlg-back) { z-index: 90 !important; }
+
   body.m-prefs .panel > #tab-settings { display: flex !important; flex: 1; min-height: 0; }
   body.m-prefs .panel > #tab-ai { display: none !important; }
 }
 
-/* ---- the video: smaller by default so the controls under it have room, a button on its corner makes it bigger (body.m-big) */
+
 @media (max-width: 0px) {
   .m-expand { position: absolute; right: 8px; bottom: 8px; z-index: 6; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: rgba(0,0,0,0.55); color: #f2f2f2; display: grid; place-items: center; }
   .m-expand svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -216,11 +217,11 @@
   body.m-big .m-expand .i-small { display: block; }
   .m-expand:active { background: rgba(0,0,0,0.8); }
   body.m-edit .m-expand, body.ai-busy .m-expand { display: none; }
-  /* small: the picture stops at about half the screen and the player shrinks around it, centred in its area (Edit and the AI's animation keep the old sizes) */
+
   body:not(.m-big):not(.m-edit):not(.ai-busy):not(.no-project) .player { height: auto; max-height: 100%; }
   body:not(.m-big):not(.m-edit):not(.ai-busy):not(.no-project) .frame { flex: 0 1 auto; height: max(300px, 54dvh); min-height: 0; }
 
-  /* the full page: just the picture and Export; the button on its corner brings the editor back */
+
   body.m-big:not(.no-project) .player > .m-scrub, body.m-big:not(.no-project) .transport, body.m-big:not(.no-project) .m-fabs,
   body.m-big:not(.no-project) .panel, body.m-big:not(.no-project) .timeline-wrap, body.m-big:not(.no-project) .tl-toggle,
   body.m-big .topbar #mProjects, body.m-big .topbar #mUndo, body.m-big .topbar #mRedo { display: none !important; }
@@ -228,29 +229,30 @@
   body.m-big:not(.no-project) .stage { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
   body.m-big .topbar { justify-content: flex-end; }
 
-  /* ---- the plain bar under the video */
-  .player > .m-scrub { display: block; position: relative; flex: none; width: 80vw; max-width: 80vw; height: 76px; align-self: center; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: 0; --p: 0; }
-  .m-scrub .ms-canvas { position: absolute; left: 10px; right: 10px; top: 10px; width: calc(100% - 20px); height: 56px; display: block; }   /* the video's own frames, one block per kept clip, like the desktop timeline */
-  .m-scrub .ms-head { position: absolute; top: 3px; bottom: 3px; left: calc(10px + (100% - 20px) * var(--p)); width: 3px; margin-left: -1.5px; border-radius: 2px; background: #ffffff; pointer-events: none; }
-  .m-scrub .ms-head::before { content: ""; position: absolute; left: 50%; top: -3px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #ffffff; }
-  .m-scrub .ms-head::after { content: ""; position: absolute; inset: 0 -2px; z-index: -1; border-radius: 3px; background: rgba(0,0,0,0.45); }   /* a dark edge, so the line reads on bright frames */
+
+  .player > .m-scrub { display: block; position: relative; flex: none; width: 88vw; max-width: 88vw; height: 76px; align-self: center; touch-action: none; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: 0; --p: 0; }
+  .m-scrub::before { content: ""; position: absolute; inset: 4px 0; border-radius: 12px; background: #0f0f10; pointer-events: none; }
+  .m-scrub::after { content: ""; position: absolute; left: calc(9px + (100% - 18px) * var(--p)); right: 9px; top: 13px; height: 50px; border-radius: 0 5px 5px 0; background: rgba(0,0,0,0.38); pointer-events: none; }
+  .m-scrub .ms-canvas { position: absolute; left: 9px; right: 9px; top: 13px; width: calc(100% - 18px); height: 50px; display: block; }
+  .m-scrub .ms-head { z-index: 2; position: absolute; top: 3px; bottom: 5px; left: calc(9px + (100% - 18px) * var(--p)); width: 14px; margin-left: -7px; background: #ffffff; clip-path: polygon(0 0, 100% 0, 8px 9px, 8px 100%, 6px 100%, 6px 9px); pointer-events: none; }
+  .m-scrub .ms-head::before, .m-scrub .ms-head::after { content: none; }
   .m-scrub .ms-time { position: absolute; top: -88px; z-index: 8; left: 0; display: none; padding: 4px 9px; border-radius: 8px; background: #f2f2f2; color: #0a0a0a; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; transform: translateX(-50%); }
   .m-scrub.drag .ms-time { display: block; }
-  body.m-edit .player > .m-scrub, body.ai-busy .player > .m-scrub, body.no-project .player > .m-scrub { display: none; }   /* Edit has the real timeline */
+  body.m-edit .player > .m-scrub, body.ai-busy .player > .m-scrub, body.no-project .player > .m-scrub { display: none; }
 
-  /* ---- a video that has not had its first AI edit: the box is not there yet, so the button that edits it shows */
+
   body:not(.m-chat) #tab-ai .ai-foot.pre-edit #aiRun { display: flex !important; }
 
-  /* ---- the projects drawer: the select button and its chips */
+
   .videos .side-new svg { width: 17px; height: 17px; }
   #pickBar.pick-chips { gap: 8px !important; }
   #pickBar .pk-chip, #pickBar #pickAll, #pickBar #pickDelete, #pickBar #pickCancel { height: 38px !important; min-height: 38px !important; max-height: 38px !important; border-radius: 10px !important; padding: 0 16px !important; font-size: 13.5px !important; }
-  #pickBar #pickAll { background: #cfcfcf !important; color: #0a0a0a !important; }   /* flat, the phone's light button (no gradient) */
+  #pickBar #pickAll { background: #cfcfcf !important; color: #0a0a0a !important; }
 
-  /* ---- why the AI failed on a video: a line on its row (no hover on a phone) */
+
   .videos .video-item .fail-why { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 12px; line-height: 1.35; color: #ef7a84; word-break: break-word; }
 
-/* ---- out of credits: a card with an icon, what it means, and a big Continue */
+
   .queue-note.out { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 0; align-items: center; margin: 0 0 12px; padding: 14px; border-radius: 16px; background: #151515; }
   .queue-note.out .qn-ic { display: block; grid-area: 1 / 1 / 3 / 2; width: 44px; height: 44px; padding: 11px; box-sizing: border-box; border-radius: 50%; background: rgba(245,184,46,0.16); fill: none; stroke: #f5b82e; stroke-width: 1.6; stroke-linecap: round; }
   .queue-note.out > span { grid-area: 1 / 2 / 2 / 4; align-self: end; font-size: 16px; font-weight: 600; color: #f2f2f2; line-height: 1.25; }
@@ -263,23 +265,51 @@
   .queue-note.out #queueClear { background: #232323; color: #d8d8d8; }
 }
 
-/* a phone turned sideways: little height */
+
 @media (max-width: 0px) and (max-height: 480px) {
   :root { --m-tl-h: 56dvh; }
 
 }
 
-/* phones: the ... button is a round one like the rest of the top row */
+
+@media (820px < width <= 1100px) {
+  body:not(.no-project) .layout {
+    --compact-left: min(var(--left-w, 210px), 19vw);
+    --compact-right: min(var(--right-w, 460px), 33vw);
+    grid-template-columns: var(--compact-left) minmax(0, 1fr) var(--compact-right);
+  }
+  body:not(.no-project) .stage { padding: 6px 8px 12px; }
+  body:not(.no-project) .player { min-width: 0; }
+  body:not(.no-project) .transport { max-width: 100%; box-sizing: border-box; }
+  body:not(.no-project) #splitLeft { left: calc(var(--compact-left) - 5px); }
+  body:not(.no-project) #splitRight { right: calc(var(--compact-right) - 5px); }
+  body:not(.no-project) #splitTimeline {
+    left: var(--compact-left);
+    right: var(--compact-right);
+  }
+}
+
+@media (width > 820px) and (max-height: 700px) {
+  body:not(.no-project):not(.tl-closed) .layout {
+    grid-template-rows: minmax(0, 1fr) min(var(--tl-row, var(--timeline-h, max(28vh, 345px))), 42%);
+  }
+  body:not(.no-project):not(.tl-closed) .timeline-wrap { height: 100%; }
+  body:not(.no-project) #splitTimeline {
+    bottom: calc(min(var(--tl-row, var(--timeline-h, max(28vh, 345px))), 42%) - 5px);
+  }
+}
+
+
 @media (max-width: 0px) {
   .topbar .more { width: 36px; height: 36px; display: grid; place-items: center; }
   .topbar #moreBtn { border-radius: 50% !important; background: rgba(255,255,255,0.08) !important; width: 36px !important; height: 36px !important; }
   .topbar #moreBtn:active { background: rgba(255,255,255,0.16) !important; }
 }
 
-/* ---- Upload page on a phone (GitHub issues 13, 14) */
+
 @media (max-width: 0px) {
-  body.no-project .topbar { background: rgba(255,255,255,0.10) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }   /* the owner asked for a light blurred glass bar so the page does not clash with the logo */
-  body.no-project .empty:has(> .newpage:not(.hidden)) { padding-top: clamp(96px, 15dvh, 150px) !important; padding-left: 2vw !important; padding-right: 2vw !important; }   /* the cards and the Edit button take about 92% of the screen */   /* the page and its input box sit lower */
+  body.no-project .topbar { background: rgba(14,16,26,0.62) !important; -webkit-backdrop-filter: blur(22px) saturate(1.2) !important; backdrop-filter: blur(22px) saturate(1.2) !important; }
+  body.no-project .empty:has(> .newpage:not(.hidden)) { padding-top: clamp(96px, 15dvh, 150px) !important; padding-left: 2vw !important; padding-right: 2vw !important; }
   .np-titlerow { margin: 14px 0 24px; }
   .np-drop.has { flex-direction: column; height: auto; min-height: 84px; padding: 16px 18px; gap: 4px; justify-content: center; text-align: center; }
   .np-drop.has .np-stack { margin: 0 0 4px; }
@@ -290,73 +320,73 @@
   .np-go { width: 100%; }
   .newpage .np-more { align-self: flex-start; height: 36px; padding: 0 14px; font-size: 12.5px; }
   .newpage .np-more svg { width: 15px; height: 15px; }
-  .np-blog { margin: clamp(72px, 13dvh, 120px) 0 0 !important; }   /* well below the input box, so the posts do not compete with it */
+  .np-blog { margin: clamp(72px, 13dvh, 120px) 0 0 !important; }
   .su-pre-pick { width: 56%; }
   .su-pre { padding-left: 14px; }
-  .su-pre .dd-menu { border: 0 !important; outline: 0 !important; z-index: 999 !important; left: 0; right: 0; width: 100%; min-width: 0; padding: 6px; border-radius: 8px; background: #1b1b1b !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }   /* our dark gray, solid: no opacity, no blur (the owner's pick) */
-  #aiSetup { overflow: visible; }   /* the open style list may hang below the card */   /* the same see-through white as the cards, a bit more blur (the owner's pick) */
+  .su-pre .dd-menu { border: 0 !important; outline: 0 !important; z-index: 999 !important; left: 0; right: 0; width: 100%; min-width: 0; padding: 6px; border-radius: 8px; background: #1b1b1b !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  #aiSetup { overflow: visible; }
   .su-pre .dd-item { min-height: 42px; border-radius: 5px; }
-  .su-pre .dd-item svg { display: none; }   /* no tick: the chosen style is shown by a soft white fill and bold text */
+  .su-pre .dd-item svg { display: none; }
   .su-pre .dd-item.on { background: #2a2a2a; }
-  .su-pre { position: relative; z-index: 100; }   /* the open list sits over the Advanced settings row below, so nothing of it shows through */
+  .su-pre { position: relative; z-index: 100; }
   .su-adv, .su-adv summary, .su-adv summary svg { position: relative; z-index: 0; }
   .su-pre .dd-item.on b { font-weight: 700; }
   .su-pre .dd-item b { color: #fff; }
-  /* no caret on text, no text selection flash on taps; fields keep both */
+
   body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
   input, textarea, [contenteditable], #transcript, #transcript * { -webkit-user-select: text; user-select: text; }
 }
 
-/* ---- phone editing screen (Edit on): Done top left, undo / redo / help top right, the video, our play pill with Preview edit, a taller timeline, and the tool row under it.
-   Ask AI, the credit tag and Export stay on the screen Done goes back to. */
+
+
 @media (max-width: 0px) {
-  .m-tools, .topbar #mHelp { display: none; }
+  .m-tools, .topbar #mHelp, .topbar #mFull { display: none; }
   body.m-edit:not(.no-project) { --m-tl-h: min(46dvh, 400px); }
   body.m-edit:not(.no-project) .topbar #mProjects, body.m-edit:not(.no-project) .topbar #mExport, body.m-edit:not(.no-project) .topbar #moreBtn { display: none !important; }
-  body.m-edit:not(.no-project) .topbar #mUndo, body.m-edit:not(.no-project) .topbar #mRedo, body.m-edit:not(.no-project) .topbar #mHelp { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #f2f2f2; }
-  body.m-edit:not(.no-project) .topbar #mHelp svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  body.m-edit:not(.no-project) .topbar #mUndo, body.m-edit:not(.no-project) .topbar #mRedo, body.m-edit:not(.no-project) .topbar #mFull, body.m-edit:not(.no-project) .topbar #mHelp { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #f2f2f2; }
+  body.m-edit:not(.no-project) .topbar #mFull svg, body.m-edit:not(.no-project) .topbar #mHelp svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   body.m-edit:not(.no-project) .topbar #mUndo svg, body.m-edit:not(.no-project) .topbar #mRedo svg { width: 16px; height: 16px; }
-  body.m-edit:not(.no-project) .topbar #mHelp:active { background: rgba(255,255,255,0.16); }
-  /* Done: the Edit button, now small, at the top left */
+  body.m-edit:not(.no-project) .topbar #mFull:active, body.m-edit:not(.no-project) .topbar #mHelp:active { background: rgba(255,255,255,0.16); }
+
   body.m-edit:not(.no-project) .m-fabs { position: fixed; left: 10px; right: auto; bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 40; height: 30px; }
   body.m-edit:not(.no-project) .m-fab { height: 30px; padding: 0 11px; font-size: 12px; border-radius: 10px; }
   body.m-edit:not(.no-project) .m-fab svg { width: 14px; height: 14px; }
-  /* the play pill: the full width now, Preview edit and a small + inside it */
+
   body.m-edit:not(.no-project) .transport { width: 100%; max-width: none; margin-left: 0; align-self: stretch; box-sizing: border-box; }
   body.m-edit:not(.no-project) .transport .stage-plus { width: 26px; height: 26px; border-radius: 8px; }
   body.m-edit:not(.no-project) .timeline-wrap .tl-help { display: none !important; }
-  /* smaller + buttons on the tracks */
+
   .tl-add { width: 18px !important; height: 18px !important; min-width: 18px !important; }
   .tl-add svg { width: 9px !important; height: 9px !important; }
-  /* the tool row (more tools get added here later; it scrolls sideways) */
+
   body.m-edit:not(.no-project) .m-tools { display: flex; grid-column: 1; grid-row: 3; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 6px 8px max(8px, env(safe-area-inset-bottom)); background: var(--m-bg); }
   body.m-edit:not(.no-project) .m-tools::-webkit-scrollbar { display: none; }
   .m-tools button { flex: none; width: 68px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border: 0; border-radius: 10px; background: transparent; color: #9a9a9a; font-size: 11px; font-weight: 500; }
   .m-tools button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .m-tools button:active { background: rgba(255,255,255,0.06); color: #f2f2f2; }
-  /* Transcript / Captions open as the page; Ask AI is not part of editing */
+
   body.m-edit.m-chat .tabs button[data-tab="ai"] { display: none; }
-  /* hold and drag selects like any phone text: one smooth soft highlight, no dark bars between the words (their side padding was left unpainted) */
+
   html body #tab-transcript .transcript .w { padding-left: 0 !important; padding-right: 0 !important; border-radius: 0; -webkit-tap-highlight-color: transparent; }
   html body #tab-transcript .transcript ::selection { background: rgba(255,255,255,0.26); color: #fff; }
   html body #tab-transcript .transcript { caret-color: #facc15; }
   html body #tab-transcript .tr-bar .tr-keys.tr-touch { display: grid !important; }
-  html body #tab-transcript .tr-bar .tr-keys:not(.tr-touch) { display: none !important; }   /* no mouse / keyboard keys on a phone: finger gestures instead */
-  html body.m-edit.m-chat .panel > .tabs-bar, html body.m-edit.m-chat .panel .tabs { display: none !important; }   /* the Transcript / Captions switch is not shown on the phone: each has its own tool button (owner, 2026-11-19) */
+  html body #tab-transcript .tr-bar .tr-keys:not(.tr-touch) { display: none !important; }
+  html body.m-edit.m-chat .panel > .tabs-bar, html body.m-edit.m-chat .panel .tabs { display: none !important; }
 }
 
-/* phone editing, round 2: aligned and lower top bar, no track names, + at the edge, calmer zoom row, lower tool row */
+
 @media (max-width: 0px) {
   body.m-edit:not(.no-project) .topbar { height: calc(env(safe-area-inset-top, 0px) + 6px + 28px + 4px); min-height: 0; align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + 6px) 10px 4px; gap: 6px; }
-  body.m-edit:not(.no-project) .topbar #mUndo, body.m-edit:not(.no-project) .topbar #mRedo, body.m-edit:not(.no-project) .topbar #mHelp { width: 28px; height: 28px; }
+  body.m-edit:not(.no-project) .topbar #mUndo, body.m-edit:not(.no-project) .topbar #mRedo, body.m-edit:not(.no-project) .topbar #mFull, body.m-edit:not(.no-project) .topbar #mHelp { width: 28px; height: 28px; }
   body.m-edit:not(.no-project) .m-fabs { top: calc(env(safe-area-inset-top, 0px) + 6px); height: 28px; }
   body.m-edit:not(.no-project) .m-fab { height: 28px; }
-  /* the tracks: no names, the + close to the left edge, little room between it and the timeline */
+
   .tl-ctl { width: 34px !important; padding-left: 0 !important; gap: 0 !important; }
   .tl-ctl .tl-name, .tl-ctl .tl-sp { display: none !important; }
   .tl-ctl .tl-grip { width: 10px; }
-  #timelineScroll { margin-left: 0 !important; }   /* owner 2026-11-19: no black strip left of the timeline (the track + now rides with the timeline) */
-  /* the strip above the timeline: help is in the top bar, a round-thumb zoom slider, smaller time and Check spots */
+  #timelineScroll { margin-left: 0 !important; }
+
   body.m-edit:not(.no-project) #tlHelp.tl-help { display: none !important; }
   .timeline-wrap .lengths, .timeline-wrap .lengths .len-chip, .timeline-wrap .lengths .len-chip b, .timeline-wrap .lengths b { font-size: 11px !important; margin-right: 0; }
   .timeline-wrap .selbar { gap: 6px; }
@@ -366,7 +396,7 @@
   .timeline-wrap #tlZoomBar::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; border-radius: 50%; background: #cfcfcf; }
   .timeline-wrap #tlZoomBar::-moz-range-track { height: 3px; background: rgba(255,255,255,0.18); }
   .timeline-wrap #tlZoomBar::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #cfcfcf; }
-  /* the tool row: lower, icons in a fixed box, a thin scrollbar (and it drags) */
+
   body.m-edit:not(.no-project) .m-tools { padding: 3px 8px max(6px, env(safe-area-inset-bottom)); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) transparent; cursor: grab; }
   body.m-edit:not(.no-project) .m-tools::-webkit-scrollbar { display: block; height: 3px; }
   body.m-edit:not(.no-project) .m-tools::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; }
@@ -374,7 +404,7 @@
   .m-tools button svg { width: 18px; height: 18px; flex: none; display: block; }
 }
 
-/* phone editing, round 3: "Preview" instead of "Preview edit", and the play pill takes only the room it needs (Add keeps its word) */
+
 .pv-short { display: none; }
 @media (max-width: 0px) {
   .pv-long { display: none; }
@@ -384,61 +414,48 @@
   body.m-edit:not(.no-project) .transport .stage-plus span { display: inline; }
 }
 
-/* tool row: the buttons share the full width evenly (so the group is centred), and scroll once there are too many */
+
 @media (max-width: 0px) {
   .m-tools button { flex: 1 0 68px; width: auto; }
 }
 
-/* phone editing: the grey "new track" + sits in the same column as the track + buttons, and the whole play pill is centred on the screen */
+
 @media (max-width: 0px) {
   .tl-newtrack { left: 10px !important; width: 18px !important; height: 18px !important; min-width: 18px; }
   .tl-newtrack svg { width: 9px !important; height: 9px !important; }
   body.m-edit:not(.no-project) .transport { align-self: center; margin-left: 0; margin-right: 0; }
 }
 
-/* phone editing: Check spots is back to its normal size and sits in the top bar, centred between Done and undo / redo */
+
 @media (max-width: 0px) {
   body:not(.m-edit) .topbar #checkBtn { display: none !important; }
   body.m-edit:not(.no-project) .topbar #checkBtn { position: absolute; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top, 0px) + 6px); height: 28px !important; margin: 0; z-index: 31; }
 }
 
-/* phone editing: the undo / redo / help group reaches the right edge (the hidden "..." menu's box no longer takes room), and Done has smaller corners */
+
 @media (max-width: 0px) {
   body.m-edit:not(.no-project) .topbar .more { display: none !important; }
   body.m-edit:not(.no-project) .m-fab { border-radius: 6px; }
 }
 
-/* phones, the video on its own page: a simple player over the bottom of the picture (scrub line, play, time, back) */
+
 .m-bigbar { display: none; }
 @media (max-width: 0px) {
-  body.m-big:not(.no-project) .m-bigbar { display: block; position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 8; padding: 10px 10px 8px; border-radius: 12px; background: rgba(14,14,14,0.88); }
+  body.m-big:not(.no-project) .m-bigbar { display: block; position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 9999; }
   body.m-big:not(.no-project) .m-expand { display: none; }
-  .mb-scrub { position: relative; height: 22px; touch-action: none; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; --p: 0; }
-  .mb-line, .mb-fill { position: absolute; left: 0; top: 9.5px; height: 3px; border-radius: 3px; }
-  .mb-line { right: 0; background: rgba(255,255,255,0.18); }
-  .mb-fill { width: calc(var(--p) * 100%); background: #cfcfcf; }
-  .mb-dot { position: absolute; top: 4px; left: calc(var(--p) * 100%); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #cfcfcf; }
-  .mb-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-  .mb-play { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: #cfcfcf; color: #0a0a0a; }
-  .mb-play svg { width: 15px; height: 15px; fill: currentColor; display: none; }
-  .mb-play[data-state="play"] .i-play, .mb-play[data-state="pause"] .i-pause { display: block; }
-  .mb-time { font-size: 12px; color: #e6e6e6; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .mb-sp { flex: 1; }
-  .mb-small { flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; display: grid; place-items: center; background: #161616; color: #e6e6e6; }
-  .mb-small svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 }
 
-/* phone editing: Check spots sits right next to Done, on the left (not centred) */
+
 @media (max-width: 0px) {
   body.m-edit:not(.no-project) .topbar #checkBtn { left: 88px; transform: none; }
 }
 
-/* phone editing, bigger video: no strip above the timeline (the time is in the play pill, pinch zooms the timeline), a shorter timeline, smaller tool icons, and a button that makes the picture bigger still */
+
 .m-edexpand { display: none; }
 @media (max-width: 0px) {
-  body.m-edit:not(.no-project) { --m-tl-h: min(38dvh, 310px); }
+  body.m-edit:not(.no-project) { --m-tl-h: min(var(--m-tl-fit, 310px), 52dvh); }
   body.m-edit.m-edit-big:not(.no-project) { --m-tl-h: 190px; }
-  /* bigger video: the strip above the timeline and the track column go away, and come back when the video is small again */
+
   body.m-edit.m-edit-big:not(.no-project) .timeline-wrap .selbar, body.m-edit.m-edit-big:not(.no-project) .tl-ctl, body.m-edit.m-edit-big:not(.no-project) .tl-newtrack { display: none !important; }
   body.m-edit.m-edit-big:not(.no-project) #timelineScroll { margin-left: 0 !important; }
   body.m-edit:not(.no-project) .m-tools { padding-top: 2px; }
@@ -451,7 +468,7 @@
   .m-edexpand:active { background: rgba(0,0,0,0.8); }
 }
 
-/* phone timeline: our own scrollbars you can grab with a finger (the native ones hide); the timeline also slides with a finger (mobile.js) */
+
 .m-tlbar { display: none; }
 @media (max-width: 0px) {
   .timeline-scroll { scrollbar-width: none; }
@@ -467,11 +484,11 @@
   .m-tlbar.v i { top: 0; left: 7px; width: 4px; }
 }
 
-/* the expanded video's player fades out while it plays and comes back on a tap */
+
 .m-bigbar { transition: opacity 0.25s; }
 .m-bigbar.mb-hide { opacity: 0; pointer-events: none; }
 
-/* the video on its own page: a Back button at the top left (the corner button alone was not clear enough) */
+
 .m-back { display: none; }
 @media (max-width: 0px) {
   body.m-big:not(.no-project) .topbar #mBack { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px 0 8px; margin-right: auto; border: 0; border-radius: 6px; background: #cfcfcf; color: #0a0a0a; font-size: 12px; font-weight: 600; }
@@ -479,7 +496,7 @@
   body.m-big:not(.no-project) .topbar #mBack:active { background: #b9b9b9; }
 }
 
-/* phone chat sheet (and its Transcript / Captions pages): a thin scrollbar, 4 px */
+
 @media (max-width: 0px) {
   #aiScroll, .panel .tab, .panel .tab * { scrollbar-width: auto; scrollbar-color: auto; }
   #aiScroll::-webkit-scrollbar, .panel .tab::-webkit-scrollbar, .panel .tab *::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -487,7 +504,7 @@
   #aiScroll::-webkit-scrollbar-thumb, .panel .tab::-webkit-scrollbar-thumb, .panel .tab *::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 999px; border: 0; }
 }
 
-/* phone first screen: a Suggestions button beside the + (it opens the suggestions here; it is hidden in the chat and while typing) */
+
 #mSugBtn[hidden] { display: none !important; }
 @media (min-width: 821px) { #mSugBtn { display: none !important; } }
 @media (max-width: 0px) {
@@ -496,42 +513,42 @@
   body.m-sugs:not(.m-chat):not(.m-typing) #tab-ai #aiSugs { display: grid !important; }
 }
 
-/* Check spots list on a phone: hangs flush under the top bar, full width, same dark as the bar, no gap */
+
 @media (max-width: 0px) {
   #pop.pop-flags { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; border-radius: 0 0 14px 14px !important; background: var(--m-bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* Storage window on a phone: gray border, background 4% brighter than black */
+
 @media (max-width: 0px) {
   #storageDlg .modal-box.st-box { border: 1px solid rgba(255,255,255,0.14) !important; background: #0a0a0a; }
 }
 
-/* Settings page on a phone: tabs scroll sideways, bigger touch rows, room under the last button */
+
 @media (max-width: 0px) {
   #planDlg .pp-nav { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }
   #planDlg .pp-nav::-webkit-scrollbar { display: none; }
   #planDlg .pp-nav button { flex: none; height: 40px; padding: 0 14px; border-radius: 999px; }
   #planDlg .pp-main { padding: 18px 16px calc(env(safe-area-inset-bottom, 0px) + 28px); }
-  :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-head { padding-left: 16px; }   /* Back lines up with the content (16px) */
+  :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-head { padding-left: 16px; }
   #planDlg .pp-row { min-height: 56px; }
   #planDlg .pp-btn.pp-wide { height: 48px; }
 }
 
-/* Suggestions button icon: a light bulb drawn as a line icon */
-#mSugBtn svg { fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; stroke-linecap: round; stroke-linejoin: round; }   /* size and colour come from .ai-plus like the other two buttons */
+
+#mSugBtn svg { fill: none !important; stroke: currentColor !important; stroke-width: 1.8 !important; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 0px) {
   body.m-sugs:not(.m-chat):not(.m-typing) #tab-ai #aiSugs.sugs-off { grid-template-rows: 1fr; opacity: 1; margin-bottom: 0; pointer-events: auto; }
   body.m-sugs:not(.m-chat):not(.m-typing) #tab-ai #aiSugs .ai-sugs-in { max-height: 38dvh; overflow-y: auto; }
 }
 
-/* My Styles inside the Settings page on a phone: the real upload-preferences panel fills the page */
+
 @media (max-width: 0px) {
   #planDlg #ppStylesHost #tab-settings { display: block !important; padding: 0; overflow: visible; }
   #planDlg [data-pp-sec="styles"] > h2, #planDlg #ppStyles, #planDlg [data-pp-sec="styles"] .pp-acts { display: none; }
 }
 
-/* Overlays window on a phone: tighter corners, two columns, even 16px spacing, the main button on its own full-width row */
+
 @media (max-width: 0px) {
   .ovwin { padding: 10px; }
   .ovwin-card { max-height: calc(100dvh - 20px); border-radius: 14px; }
@@ -552,20 +569,20 @@
   .ovwin-foot .ovwin-ghost { flex: 1 1 0; }
 }
 
-/* Settings page on a phone (the owner, 2026-11-14): the same page as the desktop (flat sections, hairlines, the Styles page's type), with the desktop's big gaps (56px) scaled down for a small screen, full width, touch-size buttons and a tab row that never cuts a tab off half way */
+
 @media (max-width: 0px) {
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-nav { flex-direction: row; gap: 6px; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--ui-sep); overflow-x: auto; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-nav button { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; scroll-snap-align: center; font-size: 14px; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-nav::after { content: ""; flex: 0 0 16px; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main { padding: 4px 16px calc(env(safe-area-inset-bottom, 0px) + 32px) !important; scrollbar-gutter: auto; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main section { max-width: none !important; }
-  /* titles and the gaps between sections: about half of the desktop's */
+
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) > h2 { margin-top: 24px !important; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) .bl-box { padding: 18px 0 !important; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) .bl-box:not(.hidden) ~ .bl-box:not(.hidden) { padding-top: 28px !important; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) > h2 + .bl-box, :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) > h2 + .bl-box.hidden + .bl-box { padding-top: 6px !important; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) :is(#plCancelBox, .cl-danger) { padding-top: 28px !important; }
-  /* a row: the words take what the button leaves, the button keeps its size and is easy to hit */
+
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main :is(.cl-row, .bl-line) { gap: 14px; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main :is(.cl-t, .bl-lab) { flex: 1 1 0; min-width: 0; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main :is(.cl-t > span, .bl-sub) { max-width: none !important; }
@@ -573,11 +590,11 @@
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="plan"], [data-pp-sec="profile"]) .bl-b { height: 40px !important; padding: 0 16px !important; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main .cl-v { max-width: 52%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
   :not(#ui):not(#ui2):not(#ui3) .plan-page .pp-main #prEmail { max-width: 64%; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
-  /* Storage and Privacy get the same page title as Plan and Billing and Profile */
+
   :not(#ui):not(#ui2):not(#ui3) .plan-page :is([data-pp-sec="storage"], [data-pp-sec="privacy"]) > h2 { margin: 24px 0 8px !important; font-size: 18px !important; line-height: 26px !important; font-weight: 600 !important; }
 }
 
-/* Storage on a phone (the Storage popup and the Storage tab of Settings share .st-box), the owner 2026-11-14: everything on one left edge, the four buttons in a 2 x 2 grid of equal touch-size buttons, each video a plain row (no inset card) with a hairline, its buttons full width under it */
+
 @media (max-width: 0px) {
   :not(#ui):not(#ui2):not(#ui3) .st-box .st-own span { text-wrap: pretty; }
   :not(#ui):not(#ui2):not(#ui3) .st-box .st-own { margin-top: 10px; }
@@ -594,7 +611,7 @@
   :not(#ui):not(#ui2):not(#ui3) .st-box .st-act { height: 40px; font-size: 14px; }
 }
 
-/* "/" commands on a phone: a small list that sits above the chat box and the keyboard (the owner, 2026-11-14) */
+
 @media (max-width: 0px) {
   :not(#ui):not(#ui2):not(#ui3) #aiCmdMenu { padding: 6px 0 6px 6px !important; border-radius: 10px; }
   :not(#ui):not(#ui2):not(#ui3) #aiCmdMenu .sm-head { height: 20px !important; font-size: 10px !important; }
@@ -604,23 +621,23 @@
   :not(#ui):not(#ui2):not(#ui3) #aiCmdMenu .cmd-row.opt, :not(#ui):not(#ui2):not(#ui3) #aiCmdMenu .cmd-row.val { height: 32px !important; }
 }
 
-/* the time line under a message shows only after a tap on the message (the owner, 2026-11-14) */
+
 @media (max-width: 0px) {
-  /* hidden, not removed: the line keeps its height, so tapping a message to see its time never moves the others (the owner, 2026-11-20) */
+
   :not(#ui):not(#ui2):not(#ui3) #tab-ai .msg.me.tap-meta:not(.show-meta) > .msg-meta { visibility: hidden !important; }
-  /* "Used 1 credit" under an answer shows only after a tap on the answer and goes by itself after a few seconds (same: its space stays) */
+
   :not(#ui):not(#ui2):not(#ui3) #tab-ai .msg.ai > .ai-cost { opacity: 0 !important; transition: opacity 0.2s ease; }
   :not(#ui):not(#ui2):not(#ui3) #tab-ai .msg.ai.show-cost > .ai-cost { opacity: 1 !important; }
   :not(#ui):not(#ui2):not(#ui3) #tab-ai .msg.ai .ai-card { cursor: pointer; }
   :not(#ui):not(#ui2):not(#ui3) #tab-ai .msg.me .bubble { cursor: pointer; }
 }
 
-/* the public app says "beta 1.0" on phones too, next to the logo on the start page (the owner, 2026-11-14) */
+
 @media (max-width: 0px) {
-  body.public-app.no-project .topbar .app-version { display: inline !important; margin-left: 6px; font-size: 12px; color: #a3a3a3 !important; }
+  body.public-app.no-project .topbar .app-version:not(:empty) { display: inline !important; margin-left: 6px; font-size: 12px; color: #a3a3a3 !important; }
 }
 
-/* phone timeline, CapCut's way: the playhead stays in the middle and the empty space before time 0 holds the extra options (they slide away when the timeline moves; app.js applyTlLead / centerOnPlayhead) */
+
 .tl-options { display: none; }
 @media (max-width: 0px) {
   .tl-options:not([hidden]) { display: flex; gap: 6px; position: absolute; left: 7px; z-index: 2; box-sizing: border-box; }
@@ -629,30 +646,30 @@
   .tl-opt:hover { background: #08080a; }
 }
 
-/* phone timeline: a finger drag pans the timeline natively (smooth, no jank); the canvas used to block it with touch-action: none (owner 2026-11-19) */
+
 @media (max-width: 0px) { #timeline { touch-action: pan-x pan-y; } .timeline-scroll { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; } }
 
-/* phone timeline (owner 2026-11-19): the track buttons ride with the timeline (app.js placeTlAdds) and the scroll bars are gone */
+
 @media (max-width: 0px) {
   .tl-ctls { width: 100% !important; }
   .timeline-scroll { scrollbar-width: none !important; -ms-overflow-style: none; }
   .timeline-scroll::-webkit-scrollbar { display: none !important; width: 0; height: 0; }
 }
 
-/* phone timeline options: smaller buttons (owner 2026-11-19) */
+
 @media (max-width: 0px) {
   .tl-options:not([hidden]) { width: auto !important; height: 54px !important; gap: 6px; }
   .tl-opt { flex: none; width: 52px; font-size: 10px; gap: 3px; padding: 0 2px; }
   .tl-opt b { font-size: 14px; }
 }
 
-/* phone: the timeline moves by finger and seeks, so the grab bars of mobile.js are gone too (the "black bar") */
+
 @media (max-width: 0px) { .m-tlbar, .m-tlbar:not([hidden]) { display: none !important; } }
 
-/* the full-page player (m-big) also covers the editing tools row, when it is opened from the editor (owner 2026-11-19) */
+
 @media (max-width: 0px) { body.m-big .m-tools { display: none !important; } }
 
-/* owner 2026-11-19: the Cut tool is red with the split-in-half icon; the track + is a quiet rounded square (option 1, squared) */
+
 @media (max-width: 0px) {
   .m-tools button.mt-red { color: #f27478; }
   .m-tools button.mt-red:active { background: rgba(242,116,120,0.14); color: #ff8e92; }
@@ -662,44 +679,44 @@
   .tl-ctl .tl-add:active, .tl-newtrack:active { background: #2e2e2e !important; }
 }
 
-/* the track + squares: smaller (owner 2026-11-19) */
+
 @media (max-width: 0px) {
   .tl-ctl { width: 32px !important; }
   .tl-ctl .tl-add, .tl-newtrack { width: 20px !important; height: 20px !important; min-width: 20px !important; border-radius: 5px !important; }
   .tl-ctl .tl-add svg, .tl-newtrack svg { width: 10px !important; height: 10px !important; }
 }
 
-/* editor on a phone: no time readout beside the play button (owner 2026-11-19; the timeline ruler shows the time) */
+
 @media (max-width: 0px) { body.m-edit .transport .time { display: none !important; } }
 
-/* the full-page player hides the editor's own expand button (it showed as a dark square behind the bar, owner 2026-11-19) */
+
 @media (max-width: 0px) { body.m-big .m-edexpand { display: none !important; } }
 
-/* phone timeline: finger handles over chips and the selected clip's edges (app.js placeHits); invisible, bigger than the marks, no browser panning inside them */
+
 #tlHits { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; }
 .tl-hit { position: absolute; touch-action: none; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 821px) { #tlHits { display: none; } }
 
-/* owner 2026-11-19: the track + is smaller and the colour of the track lanes (white 3.5% over #040404 = #0d0d0d); the buttons are as tall as their lane and centred in it (flex) */
+
 @media (max-width: 0px) {
-  .tl-ctl { align-items: center !important; width: 32px !important; }   /* grip 10 + plus 22 (bigger, the owner 2026-11-20): the plus ends 3 px before the lane (app.js placeTlAdds) */
+  .tl-ctl { align-items: center !important; width: 32px !important; }
   .tl-ctl .tl-add, .tl-newtrack { width: 22px !important; height: 22px !important; min-width: 22px !important; border-radius: 5px !important; background: #0d0d0d !important; }
   .tl-ctl .tl-add svg, .tl-newtrack svg { width: 15px !important; height: 15px !important; stroke-width: 2.4; }
   .tl-ctl .tl-add:active, .tl-newtrack:active { background: #1a1a1a !important; }
 }
 
-/* the phone's playhead: a fixed white line with its grip, in the middle of the timeline box (app.js syncFixedHead) */
+
 #phFixed { position: absolute; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; z-index: 6; }
-#phFixed::before { content: ""; position: absolute; top: 0; left: -5.5px; width: 13px; height: 10px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }   /* the small triangle head, its tip on the line (the owner, 2026-11-21) */
+#phFixed::before { content: ""; position: absolute; top: 0; left: -5.5px; width: 13px; height: 10px; background: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); }
 #phFixed[hidden] { display: none; }
 
-/* the phone's black is 98% black, #050505 (the owner, 2026-11-19, to try): the page, the video area and the timeline */
+
 @media (max-width: 0px) {
   body, .layout, .stage, .timeline-wrap, .timeline-scroll { background: #050505 !important; }
 }
 
-/* the preview note on a phone (the owner, 2026-11-19: say it here too): the same words as on a wide screen, a slim strip right under the video, shown from the first play,
-   closed with its X for the rest of the session (app.js already does both) */
+
+
 @media (max-width: 0px) {
   .preview-note, .preview-note.no-room { position: relative !important; top: auto !important; left: auto !important; width: 100% !important; max-width: var(--m-rw, 100%); box-sizing: border-box; order: 5; margin: 0 auto; padding: 8px 38px 8px 12px !important; border-radius: 8px !important; background: #101011 !important; }
   .preview-note:not(.show) { display: none !important; }
@@ -709,40 +726,17 @@
   body.m-big .preview-note { display: none !important; }
 }
 
-/* owner 2026-11-19: every tool in the row the same width, so the gaps between them are equal (Transcript was wider than the rest) */
+
 .m-tools button { flex: 1 0 76px !important; width: 76px !important; min-width: 0 !important; box-sizing: border-box; padding-left: 0 !important; padding-right: 0 !important; white-space: nowrap; }
 
-/* owner 2026-11-19: the phone view without the editor (video, Edit / Chat) shows the time beside Play; the editing view does not */
+
 @media (max-width: 0px) { body:not(.m-edit) .transport .time { display: inline-block !important; color: #a8a8a8; font-size: 12.5px; font-weight: 500; white-space: nowrap; padding: 0 4px 0 2px; } }
 
-/* Captions panel on a phone (the owner, 2026-11-19): bigger looks and controls (the panel's own size tokens, raised), and the Text section with everything below
-   it behind a More settings button */
-@media (max-width: 0px) {
-  html body #tab-captions { --ui-ctl-h: 48px; --ui-ctl-h-lg: 52px; --ui-row-h: 60px; --ui-font: 16px; --ui-font-sm: 14px; }
-  html body #tab-captions .cx-head b { font-size: 22px; }
-  html body #tab-captions .cx-head .knob { width: 44px; height: 26px; }
-  html body #tab-captions .cx-head .knob::after { width: 20px; height: 20px; top: 3px; left: 3px; }
-  html body #tab-captions .cx-head input:checked + .knob::after { transform: translateX(18px); }
-  html body #tab-captions .cx-act { height: 44px; font-size: 15px; }
-  html body #tab-captions .cs-quick.cx-swatches { gap: 10px; }
-  html body #tab-captions .cx-swatches .cs-q-view, html body #tab-captions .cx-swatches .cs-more-box { height: 84px; border-radius: 14px; }
-  html body #tab-captions .cx-swatches .cs-more-box { font-size: 15px; }
-  html body #tab-captions .ix-head { font-size: 17px; }
-  html body #tab-captions .ix-label, html body #tab-captions .ix-row > span { font-size: 15px; }
-  html body #tab-captions .ix-field { height: 52px; border-radius: 12px; padding: 0 14px; }
-  html body #tab-captions .ix-field input, html body #tab-captions .ix-field .ix-pre, html body #tab-captions .ix-field .ix-unit { font-size: 17px; }
-  html body #tab-captions .ix-row { min-height: 60px; }
-  html body #tab-captions .ix-row select, html body #tab-captions .ix-row .dd-btn, html body #tab-captions .ix-color { height: 52px; font-size: 16px; border-radius: 12px; }
-  html body #tab-captions .ix-btns button { height: 52px; }
-  html body #tab-captions .cx-more { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 56px; margin: 14px 0 6px; padding: 0 16px; border: 0; border-radius: 14px; background: rgba(255,255,255,0.07); color: #f2f2f2; font: 600 16px Inter, system-ui, sans-serif; }
-  html body #tab-captions .cx-more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
-  html body #tab-captions .cx-more[aria-expanded="true"] svg { transform: rotate(180deg); }
-  html body #tab-captions:not(.cx-open) > .cx-text, html body #tab-captions:not(.cx-open) > .cx-group { display: none !important; }
-}
-@media (min-width: 821px) { #tab-captions .cx-more { display: none !important; } }
-.m-tools button[hidden] { display: none !important; }   /* a hidden tool stays hidden (the row's own display rule would show it) */
-/* Typing a comment on a phone (owner, 2026-11-19): the keyboard takes most of the screen, so the play button leaves its own row and sits ON the video, in the middle of the picture,
-   with no time; the player shrinks to the picture and the strip, the video gets the room */
+
+#tab-captions .cx-more { display: none !important; }
+.m-tools button[hidden] { display: none !important; }
+
+
 @media (max-width: 0px) {
   html body.m-typing:not(.m-chat):not(.m-edit) .player { position: relative; }
   html body.m-typing:not(.m-chat):not(.m-edit) .player > .transport { position: absolute !important; left: var(--pb-x, 50%) !important; top: var(--pb-y, 35%) !important; bottom: auto !important; transform: translate(-50%, -50%); width: auto !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; background: transparent !important; z-index: 8; }
@@ -750,15 +744,15 @@
   html body.m-typing:not(.m-chat):not(.m-edit) .player > .transport .playbtn { width: 44px !important; height: 44px !important; border-radius: 50% !important; background: rgba(20,20,20,0.72) !important; color: #fff !important; backdrop-filter: blur(6px); }
   html body.m-typing:not(.m-chat):not(.m-edit) .player > .transport .playbtn svg { width: 18px !important; height: 18px !important; fill: currentColor; }
 }
-/* the preview note comes in on the first play: it goes UNDER the whole button row (play + Edit + Chat stay together on one line); the Edit / Chat buttons line up with the play bar
-   instead of the player's bottom edge (their top is measured in mobile.js, --fab-top) */
+
+
 @media (max-width: 0px) {
   html body:not(.m-edit) .player:has(.preview-note.show) > .m-fabs { bottom: auto !important; top: var(--fab-top, auto) !important; }
 }
 
-/* Phone (owner 2026-11-19): 1) while the video is made ready (transcript) the screen already looks like the editor: the picture with the AI animation, a greyed play bar,
-   a timeline with the same animation and the greyed tool row (app.js aiLook builds .an-m); 2) while the AI edits, the tool row is greyed out and can't be pressed;
-   3) the Projects button stays in the top bar while the AI edits, so another project can be opened (Edit mode used to hide it, and the row of buttons had no way out). */
+
+
+
 .an-m { display: none; }
 @media (max-width: 0px) {
   .analyzing.as-ai { height: 100%; width: 100%; justify-content: flex-start; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 54px) 0 0; box-sizing: border-box; }
@@ -775,17 +769,17 @@
   body.m-edit.ai-busy:not(.no-project) .topbar #mProjects { display: inline-grid !important; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #f2f2f2; }
 }
 
-/* 2026-11-19: the playhead is under the AI's blur, not over it (it was drawn above the greyed timeline) */
+
 body.ai-busy #phFixed { z-index: 3; }
 body.ai-busy #timelineWrap .ai-working { z-index: 8; }
 
-/* 2026-11-19: the Styles picker covers the whole screen on a phone (nothing of the page shows behind it or moves) */
+
 @media (max-width: 0px) {
   .cs.as-modal { left: 0 !important; top: 0 !important; right: 0; bottom: 0; width: 100% !important; height: 100dvh !important; max-height: none !important; transform: none !important; border-radius: 0 !important; box-sizing: border-box; padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 0px) {
-  /* 2026-11-20 (the owner, phone): the words box lines up with the cards below it (no double side padding), one line tall that grows with the text, a quiet lit state when typing */
+
   #tab-captions:not(.hook-ctl) #capSay { display: block; padding: 4px 0 14px; }
   #capSay textarea { display: block; width: 100%; box-sizing: border-box; min-height: 48px; max-height: 132px; padding: 13px 16px; border: 0; outline: 0; border-radius: 12px; background: var(--ui-fill, rgba(255,255,255,0.06)); color: var(--ui-text-strong, #f2f2f2); font-family: inherit; font-size: 16px; line-height: 22px; resize: none; field-sizing: content; user-select: text; -webkit-user-select: text; transition: background 0.15s; }
   #capSay textarea::placeholder { color: rgba(255,255,255,0.38); }
@@ -793,8 +787,134 @@ body.ai-busy #timelineWrap .ai-working { z-index: 8; }
   #capSay textarea:disabled { opacity: 0.5; }
 }
 
-/* phone: the track buttons slide with the timeline by the browser's own scroll-driven animation, so they never lag behind the scroll (the owner, 2026-11-21: they jittered left / right) */
+
 .timeline-wrap { timeline-scope: --tlx; }
 #timelineScroll { scroll-timeline: --tlx x; }
 @keyframes tl-slide { from { transform: translateX(0); } to { transform: translateX(calc(var(--tlmax, 0px) * -1)); } }
 #tlCtls.tl-slide-native { animation: tl-slide linear both; animation-timeline: --tlx; }
+
+
+.watch-btn { width: 30px; height: 28px; padding: 0; display: grid; place-items: center; border: 0; background: transparent; border-radius: 6px; color: var(--muted); cursor: pointer; margin-right: 8px; }
+.watch-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+.watch-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.watch-btn svg path:last-child { fill: currentColor; stroke: none; }
+@media (min-width: 821px) {
+  body.d-watch:not(.no-project) #player { position: fixed; inset: 0; z-index: 4000; height: auto; padding: 5vh 0; box-sizing: border-box; justify-content: center; background: #000; }
+  body.d-watch:not(.no-project) #player .frame { border: 0; border-radius: 0; }
+
+  body.d-watch:not(.no-project) .m-bigbar.m-only { display: block !important; position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 9999; }
+  body.d-watch:not(.no-project) .m-expand, body.d-watch:not(.no-project) .m-edexpand { display: none !important; }
+  body.d-watch:not(.no-project) .transport { display: none !important; }
+  body.d-watch:not(.no-project) .preview-note { top: 28px; }
+
+  body.d-watch:not(.no-project) #overlays .ovl, body.d-watch:not(.no-project) #texts .txt-el, body.d-watch:not(.no-project) #caption { pointer-events: none !important; cursor: default !important; outline: 0 !important; }
+  body.d-watch:not(.no-project) #overlays .ovl .ovh { display: none !important; }
+}
+
+
+@media (max-width: 0px) { #watchBtn { display: none !important; } }
+
+@media (max-width: 0px) { .m-tools button.mt-off { opacity: 0.4; } }
+
+.m-tools button[data-mt="cutall"] { flex: 0 0 auto !important; width: auto !important; min-width: 76px !important; padding-left: 8px !important; padding-right: 8px !important; }
+
+
+
+.mb-scrub { position: relative; height: 30px; touch-action: none; cursor: pointer; outline: 0; -webkit-tap-highlight-color: transparent; --p: 0; }
+.mb-line, .mb-fill { position: absolute; top: 13px; height: 4px; border-radius: 4px; }
+.mb-fill { left: 0; width: max(0px, calc(var(--p) * 100% - 7px)); background: #fff; }
+.mb-line { right: 0; left: min(100%, calc(var(--p) * 100% + 7px)); background: rgba(255,255,255,0.5); }
+.mb-dot { position: absolute; top: 2px; left: calc(var(--p) * 100%); width: 4px; height: 26px; margin-left: -2px; border-radius: 4px; background: #fff; }
+.mb-scrub:focus-visible .mb-dot { outline: 2px solid rgba(255,255,255,0.45); outline-offset: 2px; }
+.mb-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.mb-sp { flex: 1; min-width: 0; }
+.mb-pill { flex: none; display: flex; align-items: center; height: 48px; padding: 0 6px; gap: 2px; border-radius: 14px; background: rgba(22,22,22,0.92); color: #fff; }
+.mb-pill-play { padding: 0; }
+.mb-pill-nav { padding-right: 16px; }
+.mb-play { width: 104px; height: 48px; padding: 0; border: 0; border-radius: 14px; display: grid; place-items: center; background: transparent; color: #fff; cursor: pointer; }
+.mb-play svg { width: 20px; height: 20px; fill: currentColor; display: none; }
+.mb-play[data-state="play"] .i-play, .mb-play[data-state="pause"] .i-pause { display: block; }
+.mb-ib { flex: none; width: 40px; height: 36px; padding: 0; border: 0; border-radius: 10px; display: grid; place-items: center; background: transparent; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mb-ib:disabled { opacity: 0.35; cursor: default; }
+.mb-jump svg { width: 18px; height: 18px; fill: currentColor; }
+.mb-small svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.mb-vol svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mb-vol .v-off, .mb-vol[data-level="low"] .v-w2, .mb-vol[data-level="off"] .v-w1, .mb-vol[data-level="off"] .v-w2 { display: none; }
+.mb-vol[data-level="off"] .v-off { display: inline; }
+.mb-time { margin-left: 8px; font-size: 14px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.mb-volbox { display: flex; align-items: center; }
+.mb-volbox input[type="range"] { -webkit-appearance: none; appearance: none; width: 0; min-width: 0; height: 16px; margin: 0; padding: 0; opacity: 0; border: 0; background: transparent; cursor: pointer; transition: width 0.18s, opacity 0.18s, margin 0.18s; }
+.mb-volbox:hover input[type="range"], .mb-volbox:focus-within input[type="range"] { width: 90px; margin: 0 6px 0 10px; opacity: 1; }
+.mb-volbox input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #fff var(--v, 100%), rgba(255,255,255,0.3) var(--v, 100%)); }
+.mb-volbox input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; box-shadow: none; }
+.mb-volbox input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #fff; }
+@media (hover: hover) { .mb-ib:not(:disabled):hover, .mb-play:hover { background: rgba(255,255,255,0.1); } }
+.mb-ib:not(:disabled):active, .mb-play:active { background: rgba(255,255,255,0.16); }
+
+.m-bigbar { container: mbar / inline-size; }
+@container mbar (max-width: 480px) {
+  .mb-row { gap: 6px; margin-top: 4px; }
+  .mb-pill { height: 42px; padding: 0 3px; border-radius: 12px; }
+  .mb-pill-play { padding: 0; }
+  .mb-pill-nav { padding-right: 10px; }
+  .mb-play { width: 56px; height: 42px; border-radius: 12px; }
+  .mb-play svg { width: 18px; height: 18px; }
+  .mb-ib { width: 34px; height: 36px; }
+  .mb-time { margin-left: 3px; font-size: 12px; }
+  .mb-volbox:hover input[type="range"], .mb-volbox:focus-within input[type="range"] { width: 56px; margin: 0 4px 0 6px; }
+}
+@media (max-width: 0px) { .mb-volbox { display: none; } }
+
+
+@media (max-width: 0px) {
+  html body:not(.m-edit):not(.no-project) .player > .transport { height: 36px !important; padding: 4px 12px 4px 4px !important; gap: 8px !important; border-radius: 10px !important; align-items: center !important; box-sizing: border-box; }
+  html body:not(.m-edit):not(.no-project) .player > .transport .playbtn { width: 28px !important; height: 28px !important; border-radius: 7px !important; flex: none; }
+  html body:not(.m-edit):not(.no-project) .player > .transport .playbtn svg { width: 12px !important; height: 12px !important; }
+  html body:not(.m-edit):not(.no-project) .player > .transport .time { font-variant-numeric: tabular-nums; line-height: 1; }
+  html body:not(.m-edit):not(.no-project) .m-fabs { height: 36px !important; align-items: center !important; }
+  html body:not(.m-edit):not(.no-project) .m-fab { height: 36px !important; border-radius: 10px !important; line-height: 1 !important; box-sizing: border-box; }
+}
+
+
+@media (max-width: 0px) { .cs-quick.cx-swatches:not(.ss-own) > :nth-child(3):not(:last-child) { display: none !important; } }
+
+#mFull[hidden] { display: none !important; }
+
+#tab-ai .ai-sugs-x { display: none; }
+@media (max-width: 0px) {
+  body.m-sugs:not(.m-chat):not(.m-typing) #tab-ai .ai-sugs-title { display: flex; align-items: center; justify-content: space-between; }
+  body.m-sugs:not(.m-chat):not(.m-typing) #tab-ai .ai-sugs-x { display: grid; place-items: center; width: 26px; height: 26px; margin: -4px -4px -4px 0; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #8a8a8a; }
+  #tab-ai .ai-sugs-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  #tab-ai .ai-sugs-x:active { background: rgba(255,255,255,0.1); color: #fff; }
+}
+}
+@media (max-width: 0px) {
+  html body.m-typing:not(.m-chat):not(.m-edit):not(.no-project) { position: fixed !important; left: 0; right: 0; top: var(--m-vvt, 0px) !important; height: var(--m-vvh, 100dvh) !important; }
+}
+@media (max-width: 0px) {
+  html body:not(.m-edit):not(.no-project) .player > .m-fabs { gap: 8px !important; height: 32px !important; }
+  html body:not(.m-edit):not(.no-project) .player > .m-fabs .m-fab { height: 32px !important; }
+  html body:not(.m-edit):not(.no-project) .player > .transport { height: 32px !important; padding: 3px 10px 3px 3px !important; }
+  html body:not(.m-edit):not(.no-project) .player > .transport .playbtn { width: 26px !important; height: 26px !important; }
+}
+#mSugBtn { display: none !important; }
+body:not(.m-chat) #tab-ai #aiSugs { display: none !important; }
+
+@media (max-width: 0px) {
+  .dlg-back:has(.dlg-tlh) { padding: 8px !important; align-items: stretch !important; }
+  .dlg-back .modal-box.dlg.dlg-tlh { width: 100% !important; max-width: none !important; height: 100% !important; max-height: 100% !important; display: flex !important; flex-direction: column; }
+  .dlg-tlh .dlg-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden !important; padding: 0 10px 6px !important; }
+  .dlg-tlh .tlh { flex: 1 1 auto; min-height: 0; display: flex !important; flex-direction: column; gap: 8px; }
+  .dlg-tlh .tlh-stage { flex: none; order: -1; }
+  .dlg-tlh .tlh-rows { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; overscroll-behavior: contain; }
+  .dlg-tlh .tlh-row { flex: none; min-height: 52px; padding: 6px 8px; gap: 10px; }
+  .dlg-back .dlg-tlh .dlg-foot { padding: 4px 10px 10px !important; }
+  .dlg-tlh .modal-head { padding: 12px 12px 8px !important; }
+}
+@media (max-width: 0px) {
+  .dlg-tlh .tlh-rows { padding-right: 12px; margin-right: -2px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.22) transparent; }
+  .dlg-tlh .tlh-rows::-webkit-scrollbar { width: 4px; }
+  .dlg-tlh .tlh-rows::-webkit-scrollbar-track { background: transparent; }
+  .dlg-tlh .tlh-rows::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border: 0; border-radius: 999px; }
+}
